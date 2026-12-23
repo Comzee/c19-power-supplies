@@ -1,22 +1,22 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:03:07 2026
+Start Time: Wed Dec 23 12:11:16 2026
 solver = Normal
-Maximum thread count: 16
+Maximum thread count: 24
 tnom = 27
 temp = 27
 method = trap
 Direct Newton iteration succeeded in finding operating point.
 
 
-bank_001: mag(V(bp,bm))=(-6.03072135287dB,0Â°) at 0.01
-bank_120: mag(V(bp,bm))=(-25.7640084686dB,0Â°) at 120
-bank_1k: mag(V(bp,bm))=(-26.4857829199dB,0Â°) at 1000
-bank_20k: mag(V(bp,bm))=(-27.1367851668dB,0Â°) at 20000
-bank_100k: mag(V(bp,bm))=(-27.1460349015dB,0Â°) at 100000
-c19_001: mag(V(c19,bm))=(-6.02496881861dB,0Â°) at 0.01
-c19_120: mag(V(c19,bm))=(-26.06564274dB,0Â°) at 120
-c19_1k: mag(V(c19,bm))=(-33.5503427928dB,0Â°) at 1000
-c19_20k: mag(V(c19,bm))=(-44.6456776312dB,0Â°) at 20000
-c19_100k: mag(V(c19,bm))=(-44.8964748071dB,0Â°) at 100000
+bank_001: mag(V(bp,bm))=(-6.03072135278dB,0Â°) at 0.01
+bank_120: mag(V(bp,bm))=(-25.7640095619dB,0Â°) at 120
+bank_1k: mag(V(bp,bm))=(-26.485780654dB,0Â°) at 1000
+bank_20k: mag(V(bp,bm))=(-27.136717519dB,0Â°) at 20000
+bank_100k: mag(V(bp,bm))=(-27.1459664032dB,0Â°) at 100000
+c19_001: mag(V(c19,bm))=(-6.02496966938dB,0Â°) at 0.01
+c19_120: mag(V(c19,bm))=(-26.0656474623dB,0Â°) at 120
+c19_1k: mag(V(c19,bm))=(-33.5504183401dB,0Â°) at 1000
+c19_20k: mag(V(c19,bm))=(-44.645775487dB,0Â°) at 20000
+c19_100k: mag(V(c19,bm))=(-44.8965714127dB,0Â°) at 100000
 
-Total elapsed time: 0.114 seconds.
+Total elapsed time: 0.096 seconds.

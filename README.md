@@ -13,7 +13,7 @@ Designs for a quiet supply of about 6.2 V for one load: the Ustars Audio C19, a 
 | **Noise at the C19, 10 Hz-100 kHz** | 0.68 µV | not simulated; no regulator in the path by day | 0.19 µV | **0.17 µV** |
 | **At the C19, 0.7 A** | 6.14 V | 6.50-6.86 V over a week | 6.07 V | 6.13 V |
 | **Path to the mains** | transformer capacitance | open relay contacts by day; adapter at night | transformer capacitance | transformer capacitance |
-| **If a regulator fails short** | C19 peaks at 6.89 V, then off | peaks at 6.91 V, dips to 4.4 V until a fuse opens (37 ms or more) | C19 off at 6.82 V | stays at 6.13 V, or rises to 6.98 V |
+| **If a regulator fails short** | C19 peaks at 6.89 V, then off | peaks at 6.91 V, dips to 4.4 V until a fuse opens (37 ms or more) | C19 peaks at 6.84 V, then off after about 20 s | stays at 6.13 V, or rises to 6.98 V |
 | **Ready after switch-on** | 0.4 s | at once | 7.4 minutes | 0.5 s |
 | **Parts, before shipping** | about $216 | about $399 | about $289 | about $306 |
 | **Verdict** | The simple, cheaper one | Only if mains isolation is the goal | Explored; not worth it | **Build this one** |

@@ -1,17 +1,17 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:03:12 2026
+Start Time: Wed Dec 23 12:11:17 2026
 solver = Normal
-Maximum thread count: 16
+Maximum thread count: 24
 tnom = 27
 temp = 27
 method = trap
 Direct Newton iteration succeeded in finding operating point.
 
 
-z_001: mag(V(c19,bm))=(-12.8533621783dB,0Â°) at 0.01
-z_1: mag(V(c19,bm))=(-17.1502956054dB,0Â°) at 1
-z_100: mag(V(c19,bm))=(-17.4070108168dB,0Â°) at 100
-z_1k: mag(V(c19,bm))=(-24.4988108538dB,0Â°) at 1000
-z_20k: mag(V(c19,bm))=(-29.6775056348dB,0Â°) at 20000
+z_001: mag(V(c19,bm))=(-12.8533631407dB,0Â°) at 0.01
+z_1: mag(V(c19,bm))=(-17.1502959311dB,0Â°) at 1
+z_100: mag(V(c19,bm))=(-17.4070131077dB,0Â°) at 100
+z_1k: mag(V(c19,bm))=(-24.4988341803dB,0Â°) at 1000
+z_20k: mag(V(c19,bm))=(-29.6775117756dB,0Â°) at 20000
 
-Total elapsed time: 0.133 seconds.
+Total elapsed time: 0.119 seconds.

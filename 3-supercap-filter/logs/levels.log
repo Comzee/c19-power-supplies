@@ -1,60 +1,50 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:04:30 2026
+Start Time: Wed Dec 23 12:15:50 2026
 
 .step iload=0.2
 solver = Normal
-Maximum thread count: 16
+Maximum thread count: 24
 tnom = 27
 temp = 27
 method = trap
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
-
+Per .tran options, skipping operating point for transient analysis.
+Warning: Simulation tolerance relaxed to achieve convergence from 2.3741398247060028e-09 to 2.3741398257060030e-09 seconds.
 
 .step iload=0.7
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
-
 
 .step iload=1.1
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
-
 
 
 
 Measurement: i_reg_max
   step	MAX(I(R1))	FROM	TO
-     1	0.558495700359	0	200
-     2	0.718999028206	0	200
-     3	1.11840701103	0	200
+     1	0.554566800594	0	200
+     2	0.718988955021	0	200
+     3	1.11839175224	0	200
 
 Measurement: p_reg_max
   step	MAX(V(in)-V(out))*I(R1)	FROM	TO
-     1	2.09194422209	0	200
-     2	2.61160139169	0	200
-     3	3.79002067204	0	200
+     1	2.08426793966	0	200
+     2	2.62067063469	0	200
+     3	3.81375940413	0	200
 
 Measurement: p_reg_avg
   step	AVG(V(in)-V(out))*I(R1)	FROM	TO
-     1	1.04539857484	0	200
-     2	2.46508970705	0	200
-     3	3.40547885263	0	200
+     1	1.0449997606	0	200
+     2	2.46921624446	0	200
+     3	3.41892469584	0	200
 
 Measurement: v_bank_end
   step	V(bp,bm)	at
-     1	6.29225629964	200
-     2	6.16189278569	200
-     3	6.05760321487	200
+     1	6.29225727054	200
+     2	6.16189522017	200
+     3	6.0576071064	200
 
 Measurement: v_c19_end
   step	V(c19,bm)	at
-     1	6.26699108281	200
-     2	6.07371510472	200
-     3	5.91896138061	200
+     1	6.26682849857	200
+     2	6.07312196959	200
+     3	5.91798727913	200
 
 Measurement: v_out_end
   step	V(out)	at
@@ -64,8 +54,8 @@ Measurement: v_out_end
 
 Measurement: v_outp_end
   step	V(outp,bm)	at
-     1	6.28179115453	200
-     2	6.12551487889	200
-     3	6.00036129821	200
+     1	6.28162857029	200
+     2	6.12492174376	200
+     3	5.99938719673	200
 
-Total elapsed time: 1491.185 seconds.
+Total elapsed time: 954.437 seconds.

@@ -1,23 +1,20 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:04:30 2026
+Start Time: Wed Dec 23 12:13:16 2026
 solver = Normal
-Maximum thread count: 16
+Maximum thread count: 24
 tnom = 27
 temp = 27
 method = trap
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
+Per .tran options, skipping operating point for transient analysis.
 
 
+i_reg_max: MAX(I(R1))=0.701762259007 FROM 0 TO 90
+p_reg_max: MAX(V(in)-V(out))*I(R1)=2.56498182963 FROM 0 TO 90
+p_reg_avg: AVG(V(in)-V(out))*I(R1)=0.0549083202557 FROM 0 TO 90
+v_bank_end: V(bp,bm)=5.90383431315 at 90
+v_c19_end: V(c19,bm)=-1.49011611938e-08 at 90
+t_off1: V(outp,bm)=3 AT 37.3949572041
+v_bank_at_off: V(bp,bm)=5.90714547247 at 37.3949572041
+t_on2: V(outp,bm)=3 AT 4.83793788309e-10
 
-i_reg_max: MAX(I(R1))=0.713898539543 FROM 0 TO 90
-p_reg_max: MAX(V(in)-V(out))*I(R1)=2.59485661086 FROM 0 TO 90
-p_reg_avg: AVG(V(in)-V(out))*I(R1)=0.0555067054344 FROM 0 TO 90
-v_bank_end: V(bp,bm)=5.88236312568 at 90
-v_c19_end: V(c19,bm)=0 at 90
-t_off1: V(outp,bm)=3 AT 39.9796706774
-v_bank_at_off: V(bp,bm)=5.88524176833 at 39.9796706774
-Measurement "t_on2" FAIL'ed
-
-Total elapsed time: 335.579 seconds.
+Total elapsed time: 146.364 seconds.

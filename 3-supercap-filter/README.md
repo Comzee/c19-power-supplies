@@ -28,7 +28,7 @@ LTspice sheet: [c19-supercap-psu.asc](c19-supercap-psu.asc). Simulated tests: [D
 
 - **The 0.22 Ω resistor and the bank form the filter.** It also separates the regulator from the farads.
 - **The MOSFET keeps the C19 off during the 7.5-minute charge** and disconnects it if the bank is too low or too high.
-- **The isolate switch (S2)** lifts both charger poles off the bank. The C19 then runs from the bank alone for about 38 s at 0.7 A. It is a test of whether the mains path matters.
+- **The isolate switch (S2)** lifts both charger poles off the bank. The C19 then runs from the bank alone for about 37 s at 0.7 A. It is a test of whether the mains path matters.
 - **0 V is isolated from the box.** The C19 takes its ground reference through its HDMI link to the DAC.
 
 ## Design values
@@ -48,7 +48,7 @@ Calculated; [DATASHEET.md](DATASHEET.md) compares them with the simulation.
 | Bank voltage under load | 6.35 - 0.261 x I | 6.17 V at 0.7 A; 6.30 V at 0.2 A |
 | Voltage at the C19 | bank minus 0.137 Ω x I (table below) | about 6.08 V running, 6.27 V standby |
 | Charge time, empty to 6.10 V | stepped, at 1.39 A | 7.4 min (5.4-10.6 min over the limit's tolerance) |
-| Run time on the bank alone | 100 F x (6.17 - 5.85) / 0.7 | about 44 s (simulated: 38 s) |
+| Run time on the bank alone | 100 F x (6.17 - 5.85) / 0.7 | about 44 s (simulated: 37 s) |
 | Stored energy | 0.5 x 100 x 6.35² | about 2,000 J |
 | Short-circuit current of the bank | 6.35 / 0.0144 | about 440 A |
 | Regulator heat while charging | (9.46 - 0.36) x 1.39 at the start | 12.6 W at the start, 8.4 W average |
@@ -69,7 +69,7 @@ Calculated; [DATASHEET.md](DATASHEET.md) compares them with the simulation.
 | Off, bank falling | 1.3 x 585 / 130 | 5.85 V |
 | Off, bank too high | 1.3 x 690 / 130 | 6.90 V |
 
-The 455 kΩ is the 412 k resistor plus the trimmer set to about 43 k. The output rises in about 16 ms when the MOSFET turns on.
+The 455 kΩ is the 412 k resistor plus the trimmer set to about 43 k. The output rises in about 33 ms when the MOSFET turns on.
 
 **Output impedance at the C19's plug:**
 
@@ -231,9 +231,9 @@ The C19 stays unplugged until step 9.
 
 1. **After switch-off, the charger can load the bank.** LTspice's LT3081 model draws about 76 mA back from the bank; the datasheet says under 1 mA. Measure it, or open S2 when the supply is off.
 2. **The regulator failing short overcharges the bank** to 10.7 V (11.2 V at 126 V mains) and leaves it there. No cell passes its 3.0 V rating, but nothing shuts the charger off. Design 1's crowbar would fit here too.
-3. **In that fault the output switches off, on and off again within 5 ms.** The detector is modelled as an ideal comparator, so the real behaviour needs a bench check.
+3. **In that fault the output switches off once, at about 6.9 V, about 20 s after the failure.** The detector is modelled as an ideal comparator, so the real behaviour needs a bench check.
 4. **Tecate cell:** four pins, two of them blank. The datasheet does not say whether the blank ones are isolated: leave them on separate pads. The stripe on the sleeve marks negative.
 5. **Balancing** is 18 times the cells' leakage. Eaton's guide suggests 50 times, which would be 33 Ω per cell.
 6. **Q1's on-resistance** near 6 V of gate drive is interpolated between two datasheet points.
-7. **The C19's input capacitance** is a guess (2,000 µF), and it sets the 1.8 A inrush.
+7. **The C19's input capacitance** is a guess (2,000 µF), and it sets the 1.4 A turn-on peak.
 8. **The ICL7665ACPA+ was not compared line by line** with the Renesas part this design was drawn around.

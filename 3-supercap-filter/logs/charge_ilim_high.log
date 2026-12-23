@@ -1,31 +1,31 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:04:30 2026
+Start Time: Wed Dec 23 14:44:41 2026
 solver = Normal
-Maximum thread count: 16
+Maximum thread count: 24
 tnom = 27
 temp = 27
 method = trap
 Direct Newton iteration succeeded in finding operating point.
-Warning: Simulation tolerance relaxed to achieve convergence from 3.2204719475209430e+02 to 3.2204719475209532e+02 seconds.
+Warning: Simulation tolerance relaxed to achieve convergence from 3.2204718784294988e+02 to 3.2204718784295090e+02 seconds.
 
 
-i_reg_max: MAX(I(R1))=1.93004000187 FROM 0 TO 700
-p_reg_max: MAX(V(in)-V(out))*I(R1)=16.9216339422 FROM 0 TO 700
-p_reg_avg: AVG(V(in)-V(out))*I(R1)=6.70230594113 FROM 0 TO 700
-v_bank_end: V(bp,bm)=6.05751230801 at 700
-v_c19_end: V(c19,bm)=5.91887047375 at 700
-t_on1: V(outp,bm)=3 AT 322.057992239
+i_reg_max: MAX(I(R1))=1.92985749245 FROM 0 TO 700
+p_reg_max: MAX(V(in)-V(out))*I(R1)=16.9927532708 FROM 0 TO 700
+p_reg_avg: AVG(V(in)-V(out))*I(R1)=6.74644542514 FROM 0 TO 700
+v_bank_end: V(bp,bm)=6.05751279043 at 700
+v_c19_end: V(c19,bm)=5.91789248632 at 700
+t_on1: V(outp,bm)=3 AT 322.0719394
 Measurement "t_on2" FAIL'ed
 Measurement "t_off1" FAIL'ed
-v_bank_at_on: V(bp,bm)=6.07073378827 at 322.057992239
-t_rise10: V(outp,bm)=0.6 AT 322.051058859
-t_rise90: V(outp,bm)=5.4 AT 322.065058842
-i_inrush_max: MAX(I(Rlead))=1.78634810448 FROM 0 TO 700
-v_c19_min_after: MIN(V(c19,bm))=5.91887045186 FROM 500 TO 700
-v_bank_min_after: MIN(V(bp,bm))=6.05751228612 FROM 500 TO 700
-i_f2_rms: RMS(I(RF2))=1.93067711782 FROM 10 TO 200
-i_winding_rms: RMS(I(Rw1))=2.53686133332 FROM 10 TO 200
+v_bank_at_on: V(bp,bm)=6.0786847684 at 322.0719394
+t_rise10: V(outp,bm)=0.6 AT 322.055843258
+t_rise90: V(outp,bm)=5.4 AT 322.088412008
+i_inrush_max: MAX(I(Rlead))=1.39513087273 FROM 0 TO 700
+v_c19_min_after: MIN(V(c19,bm))=5.91789246583 FROM 500 TO 700
+v_bank_min_after: MIN(V(bp,bm))=6.05751276854 FROM 500 TO 700
+i_f2_rms: RMS(I(RF2))=1.93067738846 FROM 10 TO 200
+i_winding_rms: RMS(I(Rw1))=2.53686294927 FROM 10 TO 200
 v_raw_min: MIN(V(raw))=8.83634281158 FROM 10 TO 700
-v_cell_max: MAX(max(max(V(bp,c1),V(c1,c2)),max(V(c2,c3),V(c3,bm))))=1.5233502388 FROM 0 TO 700
+v_cell_max: MAX(max(max(V(bp,c1),V(c1,c2)),max(V(c2,c3),V(c3,bm))))=1.52335548401 FROM 0 TO 700
 
-Total elapsed time: 1333.801 seconds.
+Total elapsed time: 1287.483 seconds.

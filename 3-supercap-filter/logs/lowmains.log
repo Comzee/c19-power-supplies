@@ -1,28 +1,22 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:37:44 2026
+Start Time: Wed Dec 23 12:11:31 2026
 solver = Normal
-Maximum thread count: 16
+Maximum thread count: 24
 tnom = 27
 temp = 27
 method = trap
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping failed to find operating point. Use".option gminsteps=0" to skip all Gmin stepping.
-Starting source stepping with srcstepmethod=0
-Starting Gmin stepping level 2
-Gmin stepping level 2 succeeded in finding the operating point.
+Per .tran options, skipping operating point for transient analysis.
 
 
-
-i_reg_max: MAX(I(R1))=1.08307874203 FROM 0 TO 60
-p_reg_max: MAX(V(in)-V(out))*I(R1)=2.53504025569 FROM 0 TO 60
-p_reg_avg: AVG(V(in)-V(out))*I(R1)=2.20656926484 FROM 0 TO 60
-v_bank_end: V(bp,bm)=6.06682546204 at 60
-v_c19_end: V(c19,bm)=5.92819650238 at 60
-v_raw_min: MIN(V(raw))=8.39531993866 FROM 30 TO 60
-headroom_min: MIN(V(in)-V(out))=1.99122047424 FROM 30 TO 60
-v_out_min: MIN(V(out))=6.34961605072 FROM 30 TO 60
-v_out_max: MAX(V(out))=6.34961986542 FROM 30 TO 60
+i_reg_max: MAX(I(R1))=1.08077824116 FROM 0 TO 60
+p_reg_max: MAX(V(in)-V(out))*I(R1)=2.55326424873 FROM 0 TO 60
+p_reg_avg: AVG(V(in)-V(out))*I(R1)=2.21199426535 FROM 0 TO 60
+v_bank_end: V(bp,bm)=6.06742583215 at 60
+v_c19_end: V(c19,bm)=5.92782317102 at 60
+v_raw_min: MIN(V(raw))=8.39699935913 FROM 30 TO 60
+headroom_min: MIN(V(in)-V(out))=2.01356506348 FROM 30 TO 60
+v_out_min: MIN(V(out))=6.34961652756 FROM 30 TO 60
+v_out_max: MAX(V(out))=6.34961891174 FROM 30 TO 60
 Measurement "t_off1" FAIL'ed
 
-Total elapsed time: 127.718 seconds.
+Total elapsed time: 103.988 seconds.
