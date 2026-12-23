@@ -67,7 +67,7 @@ def parse(text):
         if line.lower().startswith(".subckt"):
             block = [line]
             continue
-        if line.startswith("."):
+        if line.startswith(".") or re.match(r"K\w* L\w+ L\w+ [\d.]+$", line):    # coupled inductors are text on a sheet
             directives.append(line)
             continue
         t = line.split()
@@ -224,7 +224,7 @@ class Sheet:
         self.text(-96, y + 64, 2, v["INTRO"][1].format(**run, seconds=float(tran[2]), minutes=f"{float(tran[2]) / 60:g}"))
         at = v.get("DIR_AT", {})        # groups that do not go into the row at DIR_Y
         groups = [("Parameters and run", (".param", ".tran", ".options", ".ic", ".save")),
-                  ("Models", (".model", ".lib", ".subckt")), ("Measurements", (".meas",))]
+                  ("Models", (".model", ".lib", ".subckt", "k")), ("Measurements", (".meas",))]
         known = tuple(k for _, g in groups for k in g)
         if odd := [d for d in self.directives if not d.lower().startswith(known)]:
             sys.exit(f"no place on the sheet for {odd}")

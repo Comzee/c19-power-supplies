@@ -1,0 +1,60 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 17:42:15 2026
+Options:threads=1 plotwinsize=0 numdgt=15
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+C1: Increased Cpar to 1e-08
+C2: Increased Cpar to 1e-08
+Cf: Increased Cpar to 1e-12
+Cin: Increased Cpar to 1e-10
+Cend: Increased Cpar to 1e-09
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+Fourier components of V(raw)
+N-Period=20
+DC component:7.31141
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 2.500e+04	 3.278e-05	 1.000e+00	  -90.56Â°	    0.00Â°
+    2   	 5.000e+04	 1.026e-06	 3.129e-02	  -90.03Â°	    0.52Â°
+    3   	 7.500e+04	 1.752e-06	 5.344e-02	  -98.77Â°	   -8.21Â°
+Partial Harmonic Distortion: 6.193183%
+Total Harmonic Distortion:   160.420704%
+
+Fourier components of V(in)
+N-Period=20
+DC component:7.27252
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 2.500e+04	 2.271e-05	 1.000e+00	  -61.42Â°	    0.00Â°
+    2   	 5.000e+04	 1.027e-06	 4.522e-02	  -90.04Â°	  -28.62Â°
+    3   	 7.500e+04	 1.058e-06	 4.660e-02	  -84.73Â°	  -23.30Â°
+Partial Harmonic Distortion: 6.493218%
+Total Harmonic Distortion:   231.745957%
+
+Fourier components of V(c19)
+N-Period=20
+DC component:6.12917
+
+Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
+ Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
+    1   	 2.500e+04	 1.656e-08	 1.000e+00	   89.86Â°	    0.00Â°
+    2   	 5.000e+04	 8.316e-09	 5.021e-01	   90.00Â°	    0.14Â°
+    3   	 7.500e+04	 5.543e-09	 3.347e-01	   89.99Â°	    0.13Â°
+Partial Harmonic Distortion: 60.342806%
+Total Harmonic Distortion:   2573.915205%
+
+raw_pp: PP(V(raw))=0.000420378298553 FROM 0.03 TO 0.032
+in_pp: PP(V(in))=0.000402507800288 FROM 0.03 TO 0.032
+c19_pp: PP(V(c19))=2.61538727298e-06 FROM 0.03 TO 0.032
+
+Total elapsed time: 4.331 seconds.

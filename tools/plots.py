@@ -1,6 +1,6 @@
 #!/usr/bin/env python3
 """Draws the datasheet plots from LTspice .raw files.  plots.py <design folder> <folder with the .raw files>
-plots.py <comparison.png> <folder with 1.raw to 4.raw, the supply-alone impedance runs>"""
+plots.py <comparison.png> <folder with 1.raw to 5.raw, the supply-alone impedance runs>"""
 import pathlib, sys
 import numpy as np
 import matplotlib; matplotlib.use("Agg")
@@ -116,12 +116,36 @@ def lowz(d, r):
         t, s = pick(raw(r / f"{f}.raw"), 1.99, 2.04); ax.plot((t - 2) * 1e3, s["V(c19)"], label=l)
     ax.axhline(7.2, color="k", lw=.8, ls=":", label="7.2 V limit"); ax.set_ylim(5.8, 7.4); done()
 
+def switching(d, r):
+    p = d / "plots"
+    ax, done = fig(p / "output-impedance.png", "Output impedance of the supply alone (no C19 capacitance)", "Hz", "ohm")
+    for f, v, l in (("zout_plug", "V(c19)", "at the plug"), ("zout_box", "V(fil)", "at the box")):
+        s = raw(r / f"{f}.raw"); ax.loglog(np.abs(s["frequency"]), np.abs(s[v]), label=l)
+    done()
+    ax, done = fig(p / "filter.png", "What is left of the adapter's ripple in front of the LT3045s", "Hz", "volts per volt")
+    s = raw(r / "filter.raw"); ax.loglog(np.abs(s["frequency"]), np.abs(s["V(in)"])); done()
+    ax, done = fig(p / "common-mode.png", "Common-mode current through the C19's ground, per volt behind 0.5 nF", "Hz", "amps per volt")
+    for f, l in (("cm_no_choke", "no choke"), ("cm_undamped", "choke"), ("cm", "choke with 4.7 kohm across one winding")):
+        s = raw(r / f"{f}.raw"); ax.loglog(np.abs(s["frequency"]), np.abs(s["I(Lh)"]), label=l)
+    done()
+    ax, done = fig(p / "start.png", "Plugged in cold, 1.1 A load", "seconds", "volts")
+    t, s = pick(raw(r / "start.raw"), 0, 4)
+    for v, l in (("V(raw)", "reservoir"), ("V(c19)", "at the C19")): ax.plot(t, s[v], label=l)
+    done()
+    ax, done = fig(p / "loadstep.png", "Load step 0.2 A to 1.1 A in 1 us, supply alone (no C19 capacitance)", "microseconds after the step", "volts")
+    t, s = pick(raw(r / "loadstep_alone.raw"), .09995, .1004, 10**7)
+    ax.plot((t - .1) * 1e6, s["V(c19)"], label="at the plug"); ax.plot((t - .1) * 1e6, s["V(fil)"], label="at the box"); done()
+    ax, done = fig(p / "failures.png", "One LT3045 fails short", "milliseconds after the failure", "volts at the C19")
+    for f, t0, l in (("finalfail", .1, "7.5 V adapter, 0.7 A"), ("adapter_runaway_and_short", .4, "adapter stuck at 10.5 V, 0.7 A"), ("finalfail_no_crowbar", .1, "no crowbar, 7.875 V adapter, 0.2 A")):
+        t, s = pick(raw(r / f"{f}.raw"), t0 - .001, t0 + .006, 10**6); ax.plot((t - t0) * 1e3, s["V(c19)"], label=l)
+    ax.axhline(7.2, color="k", lw=.8, ls=":", label="7.2 V limit"); done()
+
 def compare(out, r):
-    """All four designs, supply alone. r holds <design number>.raw"""
+    """All five designs, supply alone. r holds <design number>.raw"""
     ax, done = fig(out, "Output impedance at the C19's plug, each supply alone with its own lead", "Hz", "ohm")
-    for n, l in ((1, "1 linear"), (2, "2 battery"), (3, "3 supercapacitor filter"), (4, "4 low impedance")):
+    for n, l in ((1, "1 linear"), (2, "2 battery"), (3, "3 supercapacitor filter"), (4, "4 low impedance"), (5, "5 switching adapter")):
         s = raw(r / f"{n}.raw"); m = np.abs(s["frequency"]) <= 1.001e5; v = s["V(c19)"] - (s["V(pm)"] if n == 2 else s["V(bm)"] if n == 3 else 0)
-        ax.loglog(np.abs(s["frequency"])[m], np.abs(v)[m], label=l)
+        ax.loglog(np.abs(s["frequency"])[m], np.abs(v)[m], "--" if n == 5 else "-", label=l)
     ax.set_xlim(1, 1e5); done()
 
 if __name__ == "__main__":
@@ -129,4 +153,4 @@ if __name__ == "__main__":
     if d.suffix == ".png":
         compare(d.resolve(), r)
     else:
-        {"1": linear, "2": battery, "3": supercap, "4": lowz}[d.resolve().name[0]](d.resolve(), r)
+        {"1": linear, "2": battery, "3": supercap, "4": lowz, "5": switching}[d.resolve().name[0]](d.resolve(), r)

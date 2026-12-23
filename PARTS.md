@@ -414,3 +414,55 @@ Source: [3081fc](https://www.analog.com/media/en/technical-documentation/data-sh
 - DigiKey and Mouser stock (bot checks), and the adapter board's current price.
 - Stability with 1000 uF and the real lead: calculated only, not simulated in SPICE or tested.
 - The load's safe maximum input voltage, which decides between 7.0 and 8.0 V for the pre-regulator.
+
+# Switching-adapter design (5)
+
+Checked December 2026. Same marks as above: [D] datasheet, [M] measured by whoever is named, [E] our estimate, [P] shop page. The LT3045, the DC2637A board, reservoirs, plug, SCR and MOSFET are covered above.
+
+### Adapter: Mean Well GSM25B07-P1J
+
+7.5 V 2.93 A, class II, medical, C8 inlet, 5.5 x 2.1 mm plug, centre positive. $16.20, 1,360 at [DigiKey](https://www.digikey.com/en/products/detail/mean-well-usa-inc/GSM25B07-P1J/7703502) [P].
+
+| | [Datasheet](https://www.meanwell.com/Upload/PDF/GSM25B/GSM25B-SPEC.PDF) | [Mean Well's test report](https://www.meanwell.com/Upload/PDF/GSM25B/GSM25B07-rpt.pdf), one sample, 2013 |
+| --- | --- | --- |
+| Output tolerance | 5 %, all included | |
+| Ripple, 20 MHz | 80 mV peak to peak, maximum | 45 mV |
+| Leakage (touch current) | 50 µA at 264 V, maximum | 42 µA |
+| Overload | 105-170 % of rated power, hiccup | trips at 143 % |
+| Overvoltage | 7.88-10.5 V, latches off | 9.87 V |
+| Efficiency | 83 % typical | |
+
+- **Not published:** switching frequency, hiccup timing, largest load capacitance, common-mode noise.
+- Mean Well's [FAQ](https://www.meanwell.com/qa.aspx?c=10) says large capacitive loads can make its hiccup supplies fail to start.
+- **Earthed alternative:** GSM40A07-P1J, $21.70. Its output minus is joined to mains earth, so leakage returns there instead of through HDMI, but it makes an earth loop with the DAC [E].
+
+### Filter
+
+| Part | Figures | Price |
+| --- | --- | --- |
+| [Würth 744825510](https://mm.digikey.com/Volume0/opasdata/d220001/medias/docus/8458/744825510-Datasheets.pdf) common-mode choke | 2 x 10 mH, 55 mΩ per winding; leakage about 45 µH, read from the curve; 30 x 21 x 35 mm [D] | $6.01, 838 at DigiKey [P] |
+| [Coilcraft MSS1583-473MED](https://www.coilcraft.com/en-us/products/power/shielded-inductors/ferrite-drum/mss-mos/mss1583/) | 47 µH, 48 mΩ typical, self-resonance 7.3 MHz, 5.9 A at 10 % drop, shielded [D] | $3.17, 1,580 at Mouser [P] |
+| [Fair-Rite 0431176451](https://fair-rite.com/product/round-cable-snap-its-431176451/) snap-on ferrite | 145 Ω at 10 MHz, 388 Ω at 100 MHz, one pass; 18 mm hole [D] | $11.53 at DigiKey [P] |
+
+The 10 mH choke resonates with the adapter's coupling capacitance (0.4-1.1 nF [E]) at about 48-80 kHz.
+
+### LT3045 with a switching supply in front
+
+- **Rejection at 1 V of headroom:** 73 dB at 100 kHz and 64 dB at 1 MHz at 500 mA, read from the [datasheet](https://www.analog.com/media/en/technical-documentation/data-sheets/lt3045.pdf)'s page 10. At this design's 0.18 A per chip we use 100 dB at 100 Hz, 90 at 10 kHz, 78 at 100 kHz and 68 at 1 MHz [E]. Rejection falls quickly below about 0.6 V.
+- **Layout matters more than parts** (pages 18-19): the field of an input capacitor that carries switching current can cost over 30 dB at 1 MHz. Keep the choke, coil and reservoir several centimetres from the regulator board.
+
+### Fuse and small parts
+
+| Part | Figures | Price |
+| --- | --- | --- |
+| Littelfuse ATOF [0287002](https://littelfusesales.com/assets/content/vendorAssets/pdf/littelfuse_atof_datasheet.pdf), 2 A | 53.5 mΩ cold, melts at 1.4 A²s. The 3 A fuse (7.4 A²s) is marginal with 20,000 µF | $0.44 |
+| Keystone 3557-2 fuse holder | | $1.31 |
+| Switchcraft 722A jack | 2.0 mm pin, 5 A. **Not the 712A,** whose pin is 2.5 mm | $2.53 |
+| Hammond 1590D box | die-cast, inside 179 x 112 x 51 mm | $16.47 |
+
+### Not verified (design 5)
+
+- Everything the adapter's sheet leaves out, listed above.
+- Whether the adapter starts into 20,000 µF without the soft start.
+- LT3045 rejection at 1 V of headroom below 100 kHz.
+- The fit of the 722A jack with the adapter's 11 mm long plug, and of the DC2637A board in the box.

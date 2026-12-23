@@ -1,0 +1,89 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 17:43:25 2026
+Options:threads=1
+
+.step iload=0.2
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+C1: Increased Cpar to 1e-08
+C2: Increased Cpar to 1e-08
+Cf: Increased Cpar to 1e-12
+Cin: Increased Cpar to 1e-10
+Cend: Increased Cpar to 1e-09
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step iload=0.7
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step iload=1.1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+
+Measurement: v_gate_before
+  step	MAX(V(g))	FROM	TO
+     1	9.34667010455e-09	0.1	0.2
+     2	8.76930172922e-09	0.1	0.2
+     3	2.14366639995e-08	0.1	0.2
+
+Measurement: v_c19
+  step	AVG(V(c19))	FROM	TO
+     1	6.15111441196	0.1	0.2
+     2	6.12911346729	0.1	0.2
+     3	6.11151218115	0.1	0.2
+
+Measurement: v_box
+  step	AVG(V(fil))	FROM	TO
+     1	6.15891442424	0.1	0.2
+     2	6.15641349439	0.1	0.2
+     3	6.15441219334	0.1	0.2
+
+Measurement: v_in
+  step	AVG(V(in))	FROM	TO
+     1	7.43022965957	0.1	0.2
+     2	7.2660434402	0.1	0.2
+     3	7.13467876726	0.1	0.2
+
+Measurement: headroom
+  step	MIN(V(in)-V(o1))	FROM	TO
+     1	1.27030229568	0.1	0.2
+     2	1.10611724854	0.1	0.2
+     3	0.974753379822	0.1	0.2
+
+Measurement: p_each
+  step	AVG(V(in)-V(o1))*I(Rb1)	FROM	TO
+     1	0.063588810727	0.1	0.2
+     2	0.193636169671	0.1	0.2
+     3	0.268116536868	0.1	0.2
+
+Measurement: i_each
+  step	AVG(I(Rb1))	FROM	TO
+     1	0.0500575507088	0.1	0.2
+     2	0.175057522329	0.1	0.2
+     3	0.275057498964	0.1	0.2
+
+Measurement: i_adapter
+  step	AVG(I(Rcab))	FROM	TO
+     1	0.218381216095	0.1	0.2
+     2	0.73029220719	0.1	0.2
+     3	1.13985059554	0.1	0.2
+
+Measurement: p_box
+  step	AVG(V(sp,sm)*I(Rcab)-V(c19)*I(Rlead))	FROM	TO
+     1	0.403341629919	0.1	0.2
+     2	1.13881029813	0.1	0.2
+     3	1.709280391	0.1	0.2
+
+Total elapsed time: 44.163 seconds.

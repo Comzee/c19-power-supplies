@@ -1,0 +1,32 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 17:42:51 2026
+Options:threads=1
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+C1: Increased Cpar to 1e-08
+C2: Increased Cpar to 1e-08
+Cf: Increased Cpar to 1e-12
+Cin: Increased Cpar to 1e-10
+Cend: Increased Cpar to 1e-09
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+i_60: mag(I(Lh))=(-134.493977557dB,0Â°) at 60
+i_120: mag(I(Lh))=(-128.473377635dB,0Â°) at 120
+i_10k: mag(I(Lh))=(-90.0569845736dB,0Â°) at 10000
+i_25k: mag(I(Lh))=(-82.0980943543dB,0Â°) at 25000
+i_65k: mag(I(Lh))=(-73.7980099262dB,0Â°) at 65000
+i_100k: mag(I(Lh))=(-70.0552870264dB,0Â°) at 100000
+i_130k: mag(I(Lh))=(-67.7752355433dB,0Â°) at 130000
+i_300k: mag(I(Lh))=(-60.499127233dB,0Â°) at 300000
+i_1m: mag(I(Lh))=(-49.8838353007dB,0Â°) at 1000000
+i_10m: mag(I(Lh))=(-29.7988757069dB,0Â°) at 9990000
+i_peak_below_200k: MAX(mag(I(Lh)))=(-64.0295399979dB,0Â°) FROM 10 TO 200000
+
+Total elapsed time: 0.582 seconds.
