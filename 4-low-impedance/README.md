@@ -19,7 +19,7 @@ LTspice sheet: [c19-low-impedance-psu.asc](c19-low-impedance-psu.asc). Simulated
 - **The LT3081 in front** takes the heat and the mains ripple and sets the current limit.
 - **The lead's inductance decides the impedance at 100 kHz,** not its thickness: about 0.16 µH per foot. The polymer capacitor at the far end cancels it. Without that capacitor the plug sees 122 mΩ at 100 kHz instead of 45.
 - **The plug is now most of what is left:** 30 of the 44 mΩ. That is the rating of one maker's barrel plug (Same Sky PP3-002A), not a measurement; the S760 in the parts list has no published figure.
-- **No crowbar.** Any single regulator failing short leaves the C19 inside our 7.2 V limit: if the LT3081 fails, the LT3045s still hold 6.16 V; if an LT3045 fails, it can only pass on the voltage in front of it, 7.0 V nominal and 7.19 V at the worst tolerance.
+- **No crowbar.** Any single regulator failing short leaves the C19 inside our 7.2 V limit: if the LT3081 fails, the LT3045s still hold 6.16 V; if an LT3045 fails, it can only pass on the voltage in front of it, 7.0 V nominal and 7.19 V at the worst tolerance. Two failures together are not covered; see point 3 under [Points for the reviewer](#points-for-the-reviewer).
 
 ## Values
 
@@ -97,7 +97,7 @@ The C19 stays unplugged until step 7. Steps 1-3 (box, earth, transformer, rectif
 
 1. **Stability with 1,000 µF and a real lead** is simulated, not measured. The LT3045 sheet gives no maximum output capacitance and no guarantee.
 2. **An open SET connection** puts nearly the full pre-regulator voltage on the C19. The sheet does not describe that case; the figure is the model's.
-3. **Two failures together** (LT3081 and one LT3045, both short) are not protected against. Design 1's crowbar could be added on the LT3081's input.
+3. **There is no overvoltage cutoff, on purpose, and that leaves one gap.** If the LT3081 and an LT3045 both fail short, the C19 gets about 12 V. The first failure is easy to miss: the C19 keeps playing and only the failure lamp shows it. Design 1's [crowbar](../1-linear/) could close the gap: its thyristor across the LT3081's input after F2, its sensing at the output. It is **not part of this design and not simulated here.** Two things to settle first: it trips at 7.21-7.38 V, very close to the 7.19 V that a single LT3045 failure can reach at worst tolerance, so it might trip then too; and it does nothing about that single failure itself.
 4. **Ripple rejection at 0.84 V of headroom** is not in the datasheet at 120 Hz. Raising the pre-regulator to 7.7-8.0 V would improve it, but then a single failure exceeds our 7.2 V limit.
 5. **The C19's own jack** matters as much as the plug, and its resistance is unknown.
 6. **LT3042 with a D45VH10G PNP transistor** has the best published impedance measurement found (0.35 mΩ to 5 kHz, 6 mΩ at 100 kHz) and no ballasts. It needs its own circuit board; the plug would hide most of the gain.
