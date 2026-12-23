@@ -43,7 +43,7 @@ Designs 1, 3 and 4 give 5.9-6.3 V at the C19 with typical parts and at least 0.2
 
 ## Reference: SystemDump's power supplies
 
-[SystemDump](https://systemdump.co/#lps) publishes DIY boards by a working hardware designer. Notes from their three power circuits, read December 2026. The site gives no noise, ripple or impedance figures, so these are design ideas, not a comparison.
+[SystemDump](https://systemdump.co/#lps) publishes DIY headphone-amplifier boards and their power supplies. Notes from their three power circuits, read December 2026. The site gives no noise, ripple or impedance figures, so these are design ideas, not a comparison.
 
 | Board | Circuit |
 |---|---|
