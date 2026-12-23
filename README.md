@@ -41,6 +41,20 @@ Designs 1, 3 and 4 give 5.9-6.3 V at the C19 with typical parts and at least 0.2
 - **Two supercapacitor banks taking turns.** It works, but with relays the banks swap every few minutes, which wears the contacts out. MOSFETs large enough for the job couple about 780 pF from drain to source, as much as a decent transformer, so the isolation is mostly lost.
 - **Supercapacitors as the better filter.** Half true. Below about 300 Hz the 100 F string has the lower impedance. Above that, four ordinary low-impedance electrolytics win, for a third of the price.
 
+## Reference: SystemDump's power supplies
+
+[SystemDump](https://systemdump.co/#lps) publishes DIY boards by a working hardware designer. Notes from their three power circuits, read December 2026. The site gives no noise, ripple or impedance figures, so these are design ideas, not a comparison.
+
+| Board | Circuit |
+|---|---|
+| [Executive supply](https://systemdump.co/#lps), ±15 V | Antek AN-0215 toroid, 2 x 15 V; one bridge of 4 SiC diodes across the centre-tapped winding, 100 nF across each; 2,200 µF - 4.7 Ω - 2,200 µF per rail; LM317 / LM337 with protection diodes |
+| [Rectum Fryer 4.0](https://systemdump.co/#rectifier) | Rectifier only: 4 SiC diodes (STPSC6H065D), 0.1 µF across each, 4.7 Ω 10 W in both output legs |
+| [Associate](https://systemdump.co/#associate) | 24 V DC in; 33 Ω and 100 µF ahead of an LM7818 on the amplifier board |
+
+- **Worth trying in design 4: a resistor between the two reservoir capacitors,** as in the Executive. Calculated, 1 Ω between C5 and C6 would cut the 120 Hz ripple ahead of the LT3081 about 7 times and take 0.5 W at 0.7 A out of it, for 0.7 V of its headroom. Not in the design and not simulated.
+- **Four diodes or two:** the Executive needs a bridge because it makes a positive and a negative rail. Design 4 makes one positive rail, so two diodes and the centre tap already give full-wave rectification.
+- **Shielded toroid:** the static screen of Antek's toroids reduces the mains leakage that the Hammond transformer in designs 1 and 4 lets through. Design 1 lists the AS-0507 as an alternative; its 7 V windings leave design 4 too little headroom at low mains.
+
 ## Using the files
 
 - **Schematic to build from:** design 4 has one as PDF and KiCad 9 file, `build-schematic.*`.
