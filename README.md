@@ -43,7 +43,8 @@ Designs 1, 3 and 4 give 5.9-6.3 V at the C19 with typical parts and at least 0.2
 
 ## Using the files
 
-- **Schematics:** open the `.asc` in each folder with [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) (free; 26.x used here) and press Run. `schematic.png` is a picture of the same sheet.
+- **Schematic to build from:** design 4 has one as PDF and KiCad 9 file, `build-schematic.*`.
+- **LTspice sheets:** open the `.asc` in each folder with [LTspice](https://www.analog.com/en/resources/design-tools-and-calculators/ltspice-simulator.html) (free; 26.x used here) and press Run. `schematic.png` is a picture of the same sheet.
 - **One netlist per test:** `netlists/*.net`. Open one in LTspice and run it; the measurements appear in the log. Most runs in designs 1, 2 and 4 take under a minute or two; the supercapacitor charges take many minutes.
 - **Change a value:** edit the design's `gen.py`, run it, and all its netlists are rewritten. Shared blocks (crowbar, fuse, models) are in `tools/blocks.py`. `layout.py` draws the `.asc` from the netlist, and `tools/check_asc.py` compares the two.
 - **Results:** `DATASHEET.md` is the readable summary, `RESULTS.md` lists every measurement, `logs/` holds LTspice's logs with file paths removed. `tools/results.py` and `tools/plots.py` rebuild the tables and plots.
