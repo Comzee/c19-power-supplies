@@ -1,0 +1,71 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 17:04:30 2026
+
+.step iload=0.2
+solver = Normal
+Maximum thread count: 16
+tnom = 27
+temp = 27
+method = trap
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step iload=0.7
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step iload=1.1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+
+Measurement: i_reg_max
+  step	MAX(I(R1))	FROM	TO
+     1	0.558495700359	0	200
+     2	0.718999028206	0	200
+     3	1.11840701103	0	200
+
+Measurement: p_reg_max
+  step	MAX(V(in)-V(out))*I(R1)	FROM	TO
+     1	2.09194422209	0	200
+     2	2.61160139169	0	200
+     3	3.79002067204	0	200
+
+Measurement: p_reg_avg
+  step	AVG(V(in)-V(out))*I(R1)	FROM	TO
+     1	1.04539857484	0	200
+     2	2.46508970705	0	200
+     3	3.40547885263	0	200
+
+Measurement: v_bank_end
+  step	V(bp,bm)	at
+     1	6.29225629964	200
+     2	6.16189278569	200
+     3	6.05760321487	200
+
+Measurement: v_c19_end
+  step	V(c19,bm)	at
+     1	6.26699108281	200
+     2	6.07371510472	200
+     3	5.91896138061	200
+
+Measurement: v_out_end
+  step	V(out)	at
+     1	6.349629879	200
+     2	6.3496222496	200
+     3	6.34961795807	200
+
+Measurement: v_outp_end
+  step	V(outp,bm)	at
+     1	6.28179115453	200
+     2	6.12551487889	200
+     3	6.00036129821	200
+
+Total elapsed time: 1491.185 seconds.

@@ -1,0 +1,78 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 13:55:04 2026
+
+.step iload=0.2
+solver = Normal
+Maximum thread count: 24
+tnom = 27
+temp = 27
+method = trap
+Cend: Increased Cpar to 1e-09
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step iload=0.7
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step iload=1.1
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+
+Measurement: v_c19
+  step	AVG(V(c19))	FROM	TO
+     1	6.15120364463	2.5	3
+     2	6.12920111055	2.5	3
+     3	6.11159838751	2.5	3
+
+Measurement: v_box
+  step	AVG(V(fil))	FROM	TO
+     1	6.15900365163	2.5	3
+     2	6.15650111853	2.5	3
+     3	6.15449843481	2.5	3
+
+Measurement: v_pre_min
+  step	MIN(V(pre))	FROM	TO
+     1	6.99959564209	2.5	3
+     2	6.99958753586	2.5	3
+     3	6.99958324432	2.5	3
+
+Measurement: headroom_pre
+  step	MIN(V(in)-V(pre))	FROM	TO
+     1	5.49226284027	2.5	3
+     2	4.81961345673	2.5	3
+     3	4.39477539062	2.5	3
+
+Measurement: headroom_final
+  step	MIN(V(pre)-V(o1))	FROM	TO
+     1	0.83959197998	2.5	3
+     2	0.839586734772	2.5	3
+     3	0.839584827423	2.5	3
+
+Measurement: p_pre
+  step	AVG(V(in)-V(pre))*I(Rf2)	FROM	TO
+     1	1.21850369404	2.5	3
+     2	3.62029716032	2.5	3
+     3	5.22942087772	2.5	3
+
+Measurement: p_final_each
+  step	AVG(V(pre)-V(o1))*I(Rb1)	FROM	TO
+     1	0.0419796052498	2.5	3
+     2	0.146927720083	2.5	3
+     3	0.230885931888	2.5	3
+
+Measurement: i_each
+  step	AVG(I(Rb1))	FROM	TO
+     1	0.0500000010979	2.5	3
+     2	0.17499999702	2.5	3
+     3	0.275000005963	2.5	3
+
+Total elapsed time: 116.874 seconds.

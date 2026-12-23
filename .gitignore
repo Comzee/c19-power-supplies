@@ -1,0 +1,4 @@
+*.raw
+*.db
+__pycache__/
+*.tmp

@@ -1,0 +1,72 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 13:11:03 2026
+
+.step iload=0.2
+solver = Normal
+Maximum thread count: 24
+tnom = 27
+temp = 27
+method = trap
+Cf1: Increased Cpar to 1e-08
+Cf2: Increased Cpar to 1e-08
+Cf3: Increased Cpar to 1e-08
+Cf4: Increased Cpar to 1e-08
+Direct Newton iteration succeeded in finding operating point.
+
+.step iload=0.7
+Direct Newton iteration succeeded in finding operating point.
+
+.step iload=1.1
+Direct Newton iteration succeeded in finding operating point.
+
+
+
+Measurement: v_c19
+  step	AVG(V(c19))	FROM	TO
+     1	6.29083347301	3	4
+     2	6.14382553091	3	4
+     3	6.02622127519	3	4
+
+Measurement: v_raw_min
+  step	MIN(V(raw))	FROM	TO
+     1	12.520658493	3	4
+     2	11.8698425293	3	4
+     3	11.4629611969	3	4
+
+Measurement: v_raw_avg
+  step	AVG(V(raw))	FROM	TO
+     1	12.5596270372	3	4
+     2	11.9900052225	3	4
+     3	11.6423358945	3	4
+
+Measurement: headroom_min
+  step	MIN(V(in)-V(out))	FROM	TO
+     1	6.16457366943	3	4
+     2	5.49816226959	3	4
+     3	5.0788025856	3	4
+
+Measurement: p_reg
+  step	AVG(V(in)-V(out))*I(Rf2)	FROM	TO
+     1	1.28283161187	3	4
+     2	3.97150639974	3	4
+     3	5.82059696091	3	4
+
+Measurement: i_winding_rms
+  step	RMS(I(Rw1))	FROM	TO
+     1	0.394127019999	3	4
+     2	1.0968659011	3	4
+     3	1.59454034944	3	4
+
+Measurement: i_res_rms
+  step	RMS(I(C1))	FROM	TO
+     1	0.257613625771	3	4
+     2	0.688939818133	3	4
+     3	0.980750599053	3	4
+
+Measurement: i_f2
+  step	RMS(I(Rf2))	FROM	TO
+     1	0.206790188779	3	4
+     2	0.706884438008	3	4
+     3	1.1069608994	3	4
+
+Total elapsed time: 24.812 seconds.

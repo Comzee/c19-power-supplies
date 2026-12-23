@@ -1,0 +1,24 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 12:06:30 2026
+Options:gfarad=0
+solver = Normal
+Maximum thread count: 24
+tnom = 27
+temp = 27
+method = trap
+WARNING: Node soc is floating and connected to current source Bsoc.  It's .op solution is defined solely by a .ic statement.
+
+Direct Newton iteration succeeded in finding operating point.
+
+
+v_c19_max: MAX(V(c19,pm))=6.90484710038 FROM 2 TO 6
+v_chg_max: MAX(V(chg))=7.85616254807 FROM 2 TO 6
+t_fire: V(g)=0.7 AT 2.00003977213
+i_scr_max: MAX(I(Vscr))=283.148651123 FROM 0 TO 6
+i_f2_max: MAX(abs(I(Rf2)))=42.8048858643 FROM 2 TO 6
+i2t_scr: INTEG(I(Vscr)*I(Vscr))=354.303866089 FROM 2 TO 6
+t_fuse: V(f2h)=0.95 AT 2.03679097904
+v_c19_min: MIN(V(c19,pm))=4.41278558969 FROM 2 TO 6
+v_c19_end: V(c19,pm)=6.5453233095 at 6
+
+Total elapsed time: 2.951 seconds.

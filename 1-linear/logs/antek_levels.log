@@ -1,0 +1,24 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 13:09:58 2026
+solver = Normal
+Maximum thread count: 24
+tnom = 27
+temp = 27
+method = trap
+Cf1: Increased Cpar to 1e-08
+Cf2: Increased Cpar to 1e-08
+Cf3: Increased Cpar to 1e-08
+Cf4: Increased Cpar to 1e-08
+Direct Newton iteration succeeded in finding operating point.
+
+
+v_c19: AVG(V(c19))=6.14382287073 FROM 3 TO 4
+v_raw_min: MIN(V(raw))=9.80995178223 FROM 3 TO 4
+v_raw_avg: AVG(V(raw))=9.92961259253 FROM 3 TO 4
+headroom_min: MIN(V(in)-V(out))=3.43827533722 FROM 3 TO 4
+p_reg: AVG(V(in)-V(out))*I(Rf2)=2.51497739968 FROM 3 TO 4
+i_winding_rms: RMS(I(Rw1))=1.09421040518 FROM 3 TO 4
+i_res_rms: RMS(I(C1))=0.687076176571 FROM 3 TO 4
+i_f2: RMS(I(Rf2))=0.706864215913 FROM 3 TO 4
+
+Total elapsed time: 8.053 seconds.

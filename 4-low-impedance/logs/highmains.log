@@ -1,0 +1,24 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 13:54:22 2026
+solver = Normal
+Maximum thread count: 24
+tnom = 27
+temp = 27
+method = trap
+Cend: Increased Cpar to 1e-09
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+v_c19: AVG(V(c19))=6.11159838754 FROM 2.5 TO 3
+v_box: AVG(V(fil))=6.15449843482 FROM 2.5 TO 3
+v_pre_min: MIN(V(pre))=6.999584198 FROM 2.5 TO 3
+headroom_pre: MIN(V(in)-V(pre))=5.03968048096 FROM 2.5 TO 3
+headroom_final: MIN(V(pre)-V(o1))=0.839585781097 FROM 2.5 TO 3
+p_pre: AVG(V(in)-V(pre))*I(Rf2)=5.96731380327 FROM 2.5 TO 3
+p_final_each: AVG(V(pre)-V(o1))*I(Rb1)=0.230886182142 FROM 2.5 TO 3
+i_each: AVG(I(Rb1))=0.275000005963 FROM 2.5 TO 3
+
+Total elapsed time: 41.572 seconds.
