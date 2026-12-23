@@ -72,10 +72,10 @@ A measurement marked *not reached* looks for an event that did not happen in tha
 | Measurement | Value | |
 | --- | --- | --- |
 | v_before | 6.151 | `AVG(V(c19))` |
-| v_min | 6.089 | `MIN(V(c19))` |
+| v_min | 6.09 | `MIN(V(c19))` |
 | v_settled | 6.112 | `AVG(V(c19))` |
 | v_max_back | 6.173 | `MAX(V(c19))` |
-| pp_after_100us | 0.001692 | `PP(V(c19))` |
+| pp_after_100us | 1.302e-05 | `PP(V(c19))` |
 | v_box_min | 6.154 | `MIN(V(fil))` |
 | v_box_max | 6.159 | `MAX(V(fil))` |
 

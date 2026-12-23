@@ -21,8 +21,8 @@
 | 0.2 A to 1.1 A | With the C19's 2,000 µF, 10 µs edge | Supply alone, 1 µs edge |
 |---|---|---|
 | Before and after | 6.151 V and 6.112 V | same |
-| Lowest point | 6.112 V, no undershoot | 6.089 V, 23 mV below the final level for about 1 µs |
-| Ringing | none | none; within 2 mV of the final level after 2 µs |
+| Lowest point | 6.112 V, no undershoot | 6.090 V, 22 mV below the final level for about 1 µs |
+| Ringing | none | none; within 2 mV of the final level after 2 µs, and steady to 13 µV after 100 µs |
 
 ![Load step](plots/loadstep.png)
 
