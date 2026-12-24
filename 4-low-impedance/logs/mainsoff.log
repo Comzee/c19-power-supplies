@@ -1,19 +1,17 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 13:49:56 2026
+Start Time: Wed Dec 23 19:32:16 2026
+Options:threads=1
 solver = Normal
-Maximum thread count: 24
+Maximum thread count: 1
 tnom = 27
 temp = 27
 method = trap
 Cend: Increased Cpar to 1e-09
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
+Direct Newton iteration succeeded in finding operating point.
 
 
+t_57: V(c19)=5.7 AT 2.15285307022
+v_c19_max: MAX(V(c19))=6.12920045853 FROM 2 TO 6
+v_reverse_max: MAX(V(o1)-V(pre))=-0.087843298912 FROM 2 TO 6
 
-t_57: V(c19)=5.7 AT 2.15637012825
-v_c19_max: MAX(V(c19))=6.12919378281 FROM 2 TO 6
-v_reverse_max: MAX(V(o1)-V(pre))=-0.087854385376 FROM 2 TO 6
-
-Total elapsed time: 63.469 seconds.
+Total elapsed time: 43.210 seconds.

@@ -79,52 +79,34 @@ for n, y in enumerate((256, 784, 1312, 1840), 1):
         + ([[(X - 544, y - 144), (X - 240, y - 144)]] if n > 1 else []),
         [(X - 280, y + 112, f"pg{n}"), (X - 432, y + 144, "0"), (X, y + 192, "0"), (X + 64, y + 176, f"il{n}"),
          (X + 96, y + 288, "0"), (X + 256, y + 192, "pre"), (X + 376, y, f"o{n}"), (X + 416, y + 160, "0")]))
+# The cutoff: a divider and a TL431 for the pre-regulator, the same for the output, one transistor and one SCR
+A, B = 5888, 6416
+bar = asc.crowbar(B, OUT, IN, BOT)
+new = {"Rt1": "Rt3", "Rt2": "Rt4", "Ct": "Ct2", "XU2": "XU7"}
+bar[0]["Lscr"] = ("ind", *bar[0].pop("Vscr")[1:])
+asc.merge(PARTS, WIRES, LABELS, ({new.get(k, k): v for k, v in bar[0].items()}, bar[1], [(x + 24 * (n == "qb"), y, "refb" if n == "ref" else n) for x, y, n in bar[2]]), (
+    {"Rt1": ("res", A, 176, "R0"), "Rt2": ("res", A, 480, "R0"), "Ct1": ("cap", A + 112, 480, "R0"), "XU6": (r"References\\TLV431", A + 272, 368, "R0"),
+     "Dfw": ("schottky", B + 880, 400, "R180")},
+    [[(A - 64, OUT), (A, OUT), (A, 176)], [(A, 256), (A, 480)], [(A, 560), (A, BOT)], [(A, 416), (A + 224, 416)], [(A + 112, 416), (A + 112, 480)],
+     [(A + 112, 544), (A + 112, BOT)], [(A + 272, 368), (A + 272, 336), (A + 240, 336)], [(A + 272, 464), (A + 272, BOT)],
+     [(B - 64, OUT), (B, OUT)], [(B + 272, IN), (B + 880, IN), (B + 880, 336)], [(B + 880, 400), (B + 880, BOT), (A, BOT)]],
+    [(A - 64, OUT, "pre"), (A + 56, 416, "refa"), (A + 240, 336, "k"), (B - 64, OUT, "fil"), (B + 368, IN, "in"), (A + 400, BOT, "0")]))
 F2 = asc.fuse("f2", 1392, IN)
 asc.merge(PARTS, WIRES, LABELS, F2, asc.fuse_heat("f2", 64, 1232))
 BOXES = [F2[3], (2896, 16, 4032, 2272), (-96, 1088, 1520, 1424)]
 
 TITLES = [(-96, "TRANSFORMER, SNUBBERS, RECTIFIER"), (848, "RESERVOIR"), (1360, "FUSE F2"), (1856, "PRE-REGULATOR (LT3081)"),
-          (2896, "FINAL REGULATOR (4 x LT3045 in parallel)"), (4176, "LEAD, END CAPACITOR, PLUG, C19")]
+          (2896, "FINAL REGULATOR (4 x LT3045 in parallel)"), (4176, "LEAD, END CAPACITOR, PLUG, C19"), (5824, "CUTOFF")]
 TITLE_Y = -192
-NOTES = [       # which parts are real and what stands in for them, under the block they belong to
-    (-96, "Transformer: Hammond 186E16, 2 x 8 V. Modelled by two\nbehavioural sources (B1, B2) with the winding resistance\n"
-          "Rw1, Rw2 (assumed).\nCx, Cs, Rs: one snubber per half-winding; tune Rs1, Rs2x on\nthe real transformer.\n"
-          "D1, D2: MBR1045, model fitted to datasheet figures."),
-    (848, "C1, C2: capacitor + series resistance. Rled: LED and its resistor,\ndrawn as the resistor only.\n"
-          "F2: 3 A ATOF blade fuse, 32 V DC. Modelled by its cold resistance Rf2\nand the switch Sf2, which opens for good when "
-          "the heat counter f2h\n(simulation-only box below) reaches the fuse's melting I2t."),
-    (1856, "XU1 is U1, the LT3081 with Analog Devices' own model.\nITS TAB IS OUT: insulate it from the heatsink.\n"
-           "It carries the heat; the noise work is done by the LT3045s.\n"
-           "NOT DRAWN, not in the simulation: 6.8 V zener + 470 ohm +\nred LED from pre to 0 V. Lit = the pre-regulator has failed.\n"
-           "No crowbar: any single regulator failing short leaves the\nC19 below 7.2 V."),
-    (4176, "Rlead + Llead: the lead and its joints. Cend: Panasonic 16SEPF1000M polymer\ncapacitor, beside the plug.\n"
-           "Rplug + Lplug: Switchcraft S760 plug (not 760) and its tail.\n"
-           "The C19 is Bload, a behavioural current source, plus Cc19: a guess for\nits input capacitance."),
-]
+NOTES = []
 NOTE_Y = 832
 TEXTS = [(-64, 1128, 3, "SIMULATION ONLY: nothing in this box is a real part"),
-         (-64, 1168, 2, "Heat counter of fuse F2: at 1 V the fuse opens"), (880, 1168, 2, "Load current of the C19 (1 V = 1 A), read by Bload"),
-         (4176, 1072, 3, "Notes on the final regulator"),
-         (4176, 1136, 2, "XR1-XR4: LT3045 with Analog Devices' own model. In reality either the\n"
-          "DC2637A board (LT3045-1) with R7 changed to 15.4 k 0.1 %, or an own PCB\nwith four LT3045.\n"
-          "The SET pins are joined: Rs2 sets the voltage of all four. Rb1-Rb4 are the\nballasts that share the current.\n"
-          "OUTS senses at each chip's own 10 uF (Co1-Co4), never down the lead.\n"
-          "ILIM goes to 0 V through 1 mohm in the model (Ri1-Ri4); the board's own\nlimit is about 0.6 A each.\n"
-          "PGFB is tied to IN: no fast start.")]
+         (-64, 1168, 2, "Heat counter of fuse F2: at 1 V the fuse opens"), (880, 1168, 2, "Load current of the C19 (1 V = 1 A), read by Bload")]
 INTRO = ("C19 LOW-IMPEDANCE LINEAR SUPPLY",
-         "A calculated design: nothing here has been built or measured.\n"
+         "For running the simulation. To build, use build-schematic.pdf.\n"
          "Drawn by layout.py from netlists/start.net: same parts, nets and directives.\n \n"
-         "THE GOAL IS TENS OF MILLIOHMS AT THE PLUG, so there is no filter resistor\n"
-         "after the regulator: the four LT3045 do the noise work.\n \n"
-         "Default run: switch-on into a {ILOAD} A load, {seconds:g} s of simulated time.\n"
-         "The .meas results are in the log (View > SPICE Output Log).\n"
-         "Only the traces in .save are kept: add a net there to plot it.\n \n"
-         "Other cases, change:\n"
-         "- load current: ILOAD in .param (0.2 standby, 0.7 running, 1.1 start-up)\n"
-         "- mains voltage: MAINS in .param (108 low, 126 high)\n"
-         "- pre-regulator failed short: 0.05 ohm from in to pre\n"
-         "- a final regulator failed short: 0.05 ohm from pre to o1\n"
-         "The other files in netlists/ hold these and the remaining tests.")
+         "Default run: switch-on into a {ILOAD} A load, {seconds:g} s.\n"
+         "Load current: ILOAD. Mains voltage: MAINS (108 to 126).")
 DIR_Y = 1504
 DIR_AT = {"Measurements": (1168, 1824), "Models": (4176, 1488)}
 

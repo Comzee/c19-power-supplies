@@ -29,8 +29,8 @@ With the C19's assumed 2,000 µF in place, the plug sees 34 mΩ at 1 kHz and 24 
 | 0.2 / 0.7 / 1.1 A | 6.151 / 6.129 / 6.112 V | levels |
 | Adapter at 7.125 V, 1.1 A | 6.112 V, 0.60 V of headroom | adapter_low |
 | Adapter at 7.875 V, 1.1 A | 6.112 V, 1.35 V of headroom | adapter_high |
-| Plugged in cold, 1.1 A | 5.7 V after 2.0 s, no overshoot; the adapter gives at most 1.4 A | start |
-| The same without the soft start | 5.7 V after 0.43 s; the adapter reaches 4.5 A | start_no_softstart |
+| Plugged in cold, 1.1 A | 5.7 V after 1.9 s, no overshoot; the adapter gives at most 1.4 A | start |
+| The same without the soft start | 5.7 V after 0.26 s; the adapter reaches 4.5 A | start_no_softstart |
 | Adapter fails or is unplugged | 43 ms above 5.7 V | adapter_off |
 | Off for 1 s, then on again | falls to 0 V, back in 1.4 s without overshoot; adapter peak 4.7 A | replug |
 
@@ -40,8 +40,8 @@ With the C19's assumed 2,000 µF in place, the plug sees 34 mΩ at 1 kHz and 24 
 
 | Regulator noise | 10 Hz-100 kHz | 20 Hz-20 kHz |
 |---|---|---|
-| At the C19 | **0.17 µV** | 0.13 µV |
-| At the box | 0.38 µV | 0.17 µV |
+| At the C19 | **0.25 µV** | 0.19 µV |
+| At the box | 0.42 µV | 0.22 µV |
 
 The adapter's ripple is taken at its sheet's maximum, 80 mV peak to peak; its maker measured 45 mV. Values are peaks of the fundamental.
 

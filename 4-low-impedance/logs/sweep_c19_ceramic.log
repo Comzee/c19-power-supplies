@@ -1,0 +1,76 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 19:24:25 2026
+Options:threads=1
+
+.step cld=1e-06
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+Cend: Increased Cpar to 1e-09
+Cc19: Increased Cpar to 1e-12
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step cld=1e-05
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step cld=4.7e-05
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step cld=0.0001
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step cld=0.00022
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+
+Measurement: z_max_to_100k
+  step	MAX(mag(V(c19)))	FROM	TO
+     1	(-26.8338785394dB,0Â°)	10	100000
+     2	(-26.3976417288dB,0Â°)	10	100000
+     3	(-27.1197673353dB,0Â°)	10	100000
+     4	(-27.1301229538dB,0Â°)	10	100000
+     5	(-27.1301268764dB,0Â°)	10	100000
+
+Measurement: z_box_max
+  step	MAX(mag(V(fil)))	FROM	TO
+     1	(-46.0133604733dB,0Â°)	10	3000000
+     2	(-46.0133604622dB,0Â°)	10	3000000
+     3	(-46.0133606816dB,0Â°)	10	3000000
+     4	(-46.0133617145dB,0Â°)	10	3000000
+     5	(-46.0133666034dB,0Â°)	10	3000000
+
+Measurement: z_1k
+  step	mag(V(c19))	at
+     1	(-27.1283492433dB,0Â°)	1000
+     2	(-27.1283244961dB,0Â°)	1000
+     3	(-27.1288393944dB,0Â°)	1000
+     4	(-27.1313042765dB,0Â°)	1000
+     5	(-27.1443805217dB,0Â°)	1000
+
+Measurement: z_100k
+  step	mag(V(c19))	at
+     1	(-26.8338785394dB,0Â°)	100000
+     2	(-26.3976417288dB,0Â°)	100000
+     3	(-30.0005926546dB,0Â°)	100000
+     4	(-36.066789093dB,0Â°)	100000
+     5	(-43.2341659752dB,0Â°)	100000
+
+Total elapsed time: 2.378 seconds.

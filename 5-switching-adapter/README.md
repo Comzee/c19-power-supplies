@@ -19,11 +19,11 @@ Crowbar: TL431 watches the output, SCR shorts the regulators' input
 | | Design 4 | Design 5 |
 |---|---|---|
 | Output impedance at the plug, 1 Hz to 100 kHz | 43-45 mΩ | 43-45 mΩ |
-| Noise at the C19, 10 Hz-100 kHz | 0.17 µV | 0.17 µV, without what the adapter puts on the ground |
+| Noise at the C19, 10 Hz-100 kHz | 0.25 µV | 0.25 µV, without what the adapter puts on the ground |
 | Mains wiring to do yourself | yes | none |
 | Power from the wall at 0.7 A | about 10 W (estimate) | about 6.6 W (adapter at its typical 83 %) |
-| Parts | about $306 | about $242 |
-| If an LT3045 fails short | C19 rises to 6.98 V and keeps running | peaks at 6.7-7.2 V, depending on the C19's own capacitance, then off until a fuse is replaced |
+| Parts | about $382 | about $252 |
+| If an LT3045 fails short | peaks at 6.6-6.9 V, then off until a fuse is replaced | peaks at 6.7-7.2 V, depending on the C19's own capacitance, then off until a fuse is replaced |
 | Current through the C19's ground into the HDMI cable | 60 Hz, through the transformer's capacitance | 60 Hz (about 19 µA) **and switching noise** |
 
 **The last row is the reason to hesitate.** The adapter's noise between its two output wires is easy to filter. The noise that appears on both wires together is not, and it returns to earth through the HDMI cable.
@@ -72,17 +72,17 @@ Prices are US dollars for one, December 2026; † search excerpt, "est." estimat
 | Q1 | SUP53P06-20 P-channel MOSFET | 1 | 3.45 |
 | C3, C4 | Nichicon LGU1E103MELA, 10,000 µF 25 V | 2 | 13.14 † |
 | F1 | Littelfuse 0287002, 2 A ATOF (one spare), Keystone 3557-2 holder | 2 + 1 | 2.19 |
-| U2-U5, R11-R19, C8-C12 | Analog Devices DC2637A board, 4 x LT3045-1; its R7 is R19 here | 1 | 118.17 |
+| U2-U5, R11-R19, C8-C12 | Analog Devices DC2637A board, 4 x LT3045-1; its R7 is R19 here | 1 | 132.30 |
 | SCR1 | Littelfuse SV6025L2Q | 1 | 5.15 |
 | U1, Q2 | TL431B (0.5 %), 2N3906 | 1 + 1 | 0.76 |
 | C6 | 100 µF 16 V polymer | 1 | 1.00 est. |
-| C13 | Panasonic 16SEPF1000M, 1,000 µF 16 V polymer, 12 mΩ | 1 | 2.16 |
-| J2 | Switchcraft **S760** plug | 1 | 5.76 |
+| C13 | KEMET A755MS108M1CAAE012, 1,000 µF 16 V polymer, 12 mΩ | 1 | 1.66 |
+| J2 | Same Sky PP3-002A plug, 2.1 mm hole | 1 | 2.05 |
 | W1 | 14 AWG pair, small inline box, gland | | 10.00 est. |
 | R1-R10, C1, C2, C5, C7 | Resistors (R5, R6 and R19 0.1 %), film capacitors | | 4.00 est. |
 | - | Hammond 1590D die-cast box | 1 | 16.47 |
 | - | Prototype board, LED, wire, terminals, hardware | | 15.00 est. |
-| | **Total before shipping** | | **about 242** |
+| | **Total before shipping** | | **about 252** |
 
 ## Names on the LTspice sheet
 

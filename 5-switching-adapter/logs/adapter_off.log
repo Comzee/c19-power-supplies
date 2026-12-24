@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:42:40 2026
+Start Time: Wed Dec 23 19:08:04 2026
 Options:threads=1
 solver = Normal
 Maximum thread count: 1
@@ -17,8 +17,8 @@ Gmin stepping succeeded in finding the operating point.
 
 
 
-t_57: V(c19)=5.7 AT 0.142579769592
-v_c19_max: MAX(V(c19))=6.12919378281 FROM 0 TO 1
+t_57: V(c19)=5.7 AT 0.142579641456
+v_c19_max: MAX(V(c19))=6.12919235229 FROM 0 TO 1
 v_reverse_max: MAX(V(o1)-V(in))=1.55003094804e-08 FROM 0 TO 1
 
-Total elapsed time: 5.669 seconds.
+Total elapsed time: 5.488 seconds.

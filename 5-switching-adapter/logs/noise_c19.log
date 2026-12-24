@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:44:30 2026
+Start Time: Wed Dec 23 19:09:01 2026
 Options:threads=1
 solver = Normal
 Maximum thread count: 1
@@ -17,7 +17,7 @@ Gmin stepping succeeded in finding the operating point.
 
 
 
-vn_100k: INTEG(V(onoise))=1.68622269178e-07 FROM 10 TO 100000
-vn_20k: INTEG(V(onoise))=1.34983309317e-07 FROM 20 TO 20000
+vn_100k: INTEG(V(onoise))=2.47191669391e-07 FROM 10 TO 100000
+vn_20k: INTEG(V(onoise))=1.93572755577e-07 FROM 20 TO 20000
 
-Total elapsed time: 0.507 seconds.
+Total elapsed time: 0.741 seconds.

@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:42:18 2026
+Start Time: Wed Dec 23 19:10:06 2026
 Options:threads=1 plotwinsize=0 numdgt=15
 solver = Normal
 Maximum thread count: 1
@@ -24,10 +24,10 @@ DC component:7.31146
 Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
  Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
     1   	 1.300e+05	 6.316e-06	 1.000e+00	 -107.53Â°	    0.00Â°
-    2   	 2.600e+05	 1.850e-07	 2.929e-02	  -89.93Â°	   17.61Â°
-    3   	 3.900e+05	 4.135e-07	 6.547e-02	 -122.16Â°	  -14.62Â°
-Partial Harmonic Distortion: 7.172473%
-Total Harmonic Distortion:   150.245117%
+    2   	 2.600e+05	 1.849e-07	 2.927e-02	  -90.01Â°	   17.52Â°
+    3   	 3.900e+05	 4.133e-07	 6.544e-02	 -122.15Â°	  -14.62Â°
+Partial Harmonic Distortion: 7.168730%
+Total Harmonic Distortion:   150.239536%
 
 Fourier components of V(in)
 N-Period=20
@@ -36,25 +36,25 @@ DC component:7.27257
 Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
  Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
     1   	 1.300e+05	 2.109e-06	 1.000e+00	  -92.29Â°	    0.00Â°
-    2   	 2.600e+05	 1.852e-07	 8.779e-02	  -89.97Â°	    2.32Â°
-    3   	 3.900e+05	 1.871e-07	 8.871e-02	 -115.40Â°	  -23.12Â°
-Partial Harmonic Distortion: 12.480446%
-Total Harmonic Distortion:   449.999384%
+    2   	 2.600e+05	 1.851e-07	 8.777e-02	  -90.01Â°	    2.28Â°
+    3   	 3.900e+05	 1.870e-07	 8.867e-02	 -115.40Â°	  -23.11Â°
+Partial Harmonic Distortion: 12.476350%
+Total Harmonic Distortion:   449.982033%
 
 Fourier components of V(c19)
 N-Period=20
-DC component:6.12917
+DC component:6.12915
 
 Harmonic	Frequency	 Fourier 	Normalized	 Phase  	Normalized
  Number 	  [Hz]   	Component	 Component	[degree]	Phase [deg]
-    1   	 1.300e+05	 3.191e-09	 1.000e+00	   89.98Â°	    0.00Â°
-    2   	 2.600e+05	 1.598e-09	 5.008e-01	   90.00Â°	    0.02Â°
-    3   	 3.900e+05	 1.065e-09	 3.338e-01	   90.01Â°	    0.03Â°
-Partial Harmonic Distortion: 60.179923%
-Total Harmonic Distortion:   2566.958051%
+    1   	 1.300e+05	 4.833e-09	 1.000e+00	   89.99Â°	    0.00Â°
+    2   	 2.600e+05	 2.419e-09	 5.005e-01	   90.00Â°	    0.01Â°
+    3   	 3.900e+05	 1.613e-09	 3.336e-01	   90.00Â°	    0.02Â°
+Partial Harmonic Distortion: 60.150892%
+Total Harmonic Distortion:   2565.661355%
 
-raw_pp: PP(V(raw))=0.000375111104834 FROM 0.03 TO 0.032
-in_pp: PP(V(in))=0.000367425857918 FROM 0.03 TO 0.032
-c19_pp: PP(V(c19))=2.61558277348e-06 FROM 0.03 TO 0.032
+raw_pp: PP(V(raw))=0.000375094606073 FROM 0.03 TO 0.032
+in_pp: PP(V(in))=0.000367422450463 FROM 0.03 TO 0.032
+c19_pp: PP(V(c19))=3.97341511071e-06 FROM 0.03 TO 0.032
 
-Total elapsed time: 19.354 seconds.
+Total elapsed time: 20.696 seconds.

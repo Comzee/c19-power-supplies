@@ -111,10 +111,10 @@ def lowz(d, r):
     ax, done = fig(p / "loadstep.png", "Load step 0.2 A to 1.1 A in 1 us, supply alone (no C19 capacitance)", "microseconds after the step", "volts")
     t, s = pick(raw(r / "loadstep_alone.raw"), 1.99995, 2.0004, 10**7)
     ax.plot((t - 2) * 1e6, s["V(c19)"], label="at the plug"); ax.plot((t - 2) * 1e6, s["V(fil)"], label="at the box"); done()
-    ax, done = fig(p / "failures.png", "A regulator fails short at 2.000 s, 0.7 A", "milliseconds after the failure", "volts at the C19")
-    for f, l in (("prefail_120", "LT3081 fails"), ("finalfail", "one LT3045 fails")):
-        t, s = pick(raw(r / f"{f}.raw"), 1.99, 2.04); ax.plot((t - 2) * 1e3, s["V(c19)"], label=l)
-    ax.axhline(7.2, color="k", lw=.8, ls=":", label="7.2 V limit"); ax.set_ylim(5.8, 7.4); done()
+    ax, done = fig(p / "failures.png", "A regulator fails short at 2.000 s", "milliseconds after the failure", "volts at the C19")
+    for f, l in (("prefail", "LT3081 fails"), ("finalfail", "one LT3045 fails"), ("bothfail_worst_10mohm", "both at once, the very worst case")):
+        t, s = pick(raw(r / f"{f}.raw"), 1.999, 2.006, 10**6); ax.plot((t - 2) * 1e3, s["V(c19)"], label=l)
+    ax.axhline(7.2, color="k", lw=.8, ls=":", label="7.2 V limit"); ax.set_ylim(0, 11); done()
 
 def switching(d, r):
     p = d / "plots"

@@ -1,78 +1,70 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 13:55:04 2026
+Start Time: Wed Dec 23 19:28:58 2026
+Options:threads=1
 
 .step iload=0.2
 solver = Normal
-Maximum thread count: 24
+Maximum thread count: 1
 tnom = 27
 temp = 27
 method = trap
 Cend: Increased Cpar to 1e-09
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
-
+Direct Newton iteration succeeded in finding operating point.
 
 .step iload=0.7
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
-
+Direct Newton iteration succeeded in finding operating point.
 
 .step iload=1.1
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
-
+Direct Newton iteration succeeded in finding operating point.
 
 
 
 Measurement: v_c19
   step	AVG(V(c19))	FROM	TO
-     1	6.15120364463	2.5	3
-     2	6.12920111055	2.5	3
-     3	6.11159838751	2.5	3
+     1	6.15120267875	2.5	3
+     2	6.12919998176	2.5	3
+     3	6.11159753808	2.5	3
 
 Measurement: v_box
   step	AVG(V(fil))	FROM	TO
-     1	6.15900365163	2.5	3
-     2	6.15650111853	2.5	3
-     3	6.15449843481	2.5	3
+     1	6.15900278097	2.5	3
+     2	6.15650033957	2.5	3
+     3	6.15449762349	2.5	3
 
 Measurement: v_pre_min
   step	MIN(V(pre))	FROM	TO
-     1	6.99959564209	2.5	3
+     1	6.99959611893	2.5	3
      2	6.99958753586	2.5	3
-     3	6.99958324432	2.5	3
+     3	6.99958229065	2.5	3
 
 Measurement: headroom_pre
   step	MIN(V(in)-V(pre))	FROM	TO
-     1	5.49226284027	2.5	3
-     2	4.81961345673	2.5	3
-     3	4.39477539062	2.5	3
+     1	5.79373979568	2.5	3
+     2	4.70521306992	2.5	3
+     3	4.02508306503	2.5	3
 
 Measurement: headroom_final
   step	MIN(V(pre)-V(o1))	FROM	TO
      1	0.83959197998	2.5	3
-     2	0.839586734772	2.5	3
-     3	0.839584827423	2.5	3
+     2	0.839586257935	2.5	3
+     3	0.839583873749	2.5	3
 
 Measurement: p_pre
   step	AVG(V(in)-V(pre))*I(Rf2)	FROM	TO
-     1	1.21850369404	2.5	3
-     2	3.62029716032	2.5	3
-     3	5.22942087772	2.5	3
+     1	1.2887528192	2.5	3
+     2	3.53191831433	2.5	3
+     3	4.78692311384	2.5	3
 
 Measurement: p_final_each
   step	AVG(V(pre)-V(o1))*I(Rb1)	FROM	TO
-     1	0.0419796052498	2.5	3
-     2	0.146927720083	2.5	3
-     3	0.230885931888	2.5	3
+     1	0.0420285641419	2.5	3
+     2	0.146976612097	2.5	3
+     3	0.230934677516	2.5	3
 
 Measurement: i_each
   step	AVG(I(Rb1))	FROM	TO
-     1	0.0500000010979	2.5	3
-     2	0.17499999702	2.5	3
-     3	0.275000005963	2.5	3
+     1	0.0500583201651	2.5	3
+     2	0.175058305266	2.5	3
+     3	0.275058269502	2.5	3
 
-Total elapsed time: 116.874 seconds.
+Total elapsed time: 76.670 seconds.

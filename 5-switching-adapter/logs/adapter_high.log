@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:42:34 2026
+Start Time: Wed Dec 23 19:07:59 2026
 Options:threads=1
 solver = Normal
 Maximum thread count: 1
@@ -17,14 +17,14 @@ Gmin stepping succeeded in finding the operating point.
 
 
 
-v_gate_before: MAX(V(g))=9.4248333582e-09 FROM 0.1 TO 0.2
-v_c19: AVG(V(c19))=6.11150887605 FROM 0.1 TO 0.2
-v_box: AVG(V(fil))=6.15440887408 FROM 0.1 TO 0.2
-v_in: AVG(V(in))=7.50964117123 FROM 0.1 TO 0.2
-headroom: MIN(V(in)-V(o1))=1.34972047806 FROM 0.1 TO 0.2
-p_each: AVG(V(in)-V(o1))*I(Rb1)=0.371253683628 FROM 0.1 TO 0.2
-i_each: AVG(I(Rb1))=0.275057505033 FROM 0.1 TO 0.2
-i_adapter: AVG(I(Rcab))=1.14010421028 FROM 0.1 TO 0.2
-p_box: AVG(V(sp,sm)*I(Rcab)-V(c19)*I(Rlead))=2.13867311505 FROM 0.1 TO 0.2
+v_gate_before: MAX(V(g))=9.43171585277e-09 FROM 0.1 TO 0.2
+v_c19: AVG(V(c19))=6.11148988989 FROM 0.1 TO 0.2
+v_box: AVG(V(fil))=6.15438993195 FROM 0.1 TO 0.2
+v_in: AVG(V(in))=7.50964088229 FROM 0.1 TO 0.2
+headroom: MIN(V(in)-V(o1))=1.34972429276 FROM 0.1 TO 0.2
+p_each: AVG(V(in)-V(o1))*I(Rb1)=0.371259091755 FROM 0.1 TO 0.2
+i_each: AVG(I(Rb1))=0.275057714851 FROM 0.1 TO 0.2
+i_adapter: AVG(I(Rcab))=1.14010506859 FROM 0.1 TO 0.2
+p_box: AVG(V(sp,sm)*I(Rcab)-V(c19)*I(Rlead))=2.13869523432 FROM 0.1 TO 0.2
 
-Total elapsed time: 6.467 seconds.
+Total elapsed time: 5.861 seconds.

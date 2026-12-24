@@ -26,7 +26,7 @@ Cin in 0 100u Rser=20m Lser=5n
 * --- regulator: 4 x LT3045, SET pins joined: 400 uA x 15.4 k = 6.16 V
 {final}
 Rs2 s2 0 {rs2}
-Cs2 s2 0 10u
+Cs2 s2 0 6.1u
 * --- 1 ft of 14 AWG pair (5 mohm, about 0.16 uH) and joints (2 mohm), then a polymer capacitor beside the plug
 Rlead fil ld 7m
 Llead ld tip 0.16u

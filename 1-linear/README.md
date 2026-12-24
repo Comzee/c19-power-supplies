@@ -69,7 +69,7 @@ Prices are US dollars for one, December 2026; † means read from a search excer
 | SCR1 | Littelfuse SV6025L2Q (isolated tab, 10 mA gate), or 2N6507G (**live tab**) | 1 | 5.15 |
 | U2, Q2 | TL431B (0.5 %), 2N3906 | 1 + 1 | 0.76 |
 | F2 | 3 A ATOF blade fuse, 32 V DC (one spare), and holder | 2 + 1 | 7.79 |
-| F1 | 630 mA slow, 5 x 20 mm | 2 | 3.12 † |
+| F1 | Littelfuse 0218.630MXP, 630 mA slow, glass, 5 x 20 mm (a ceramic one could blow at switch-on) | 2 | 3.12 † |
 | - | Film capacitors: 1 µF, 2 x 10 nF, 2 x 680 nF, 3 x 0.1 µF | | 7.46 † |
 | - | 1 % resistors | 13 | 1.50 |
 | - | Inlet with switch and 2-pole fuse drawer, Qualtek 764-00/002 | 1 | 7.64 |

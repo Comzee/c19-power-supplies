@@ -3893,7 +3893,7 @@
  (pin "1" (uuid "262799e5-7de7-427a-9a77-a59e9cee204f")) (pin "2" (uuid "aae67b3a-53bc-49aa-896b-a2654e59b590"))
  (instances (project "build-schematic" (path "/ac491b11-a591-4c1c-90d2-d413209f31f6" (reference "R19") (unit 1)))))
 (symbol (lib_id "Device:C") (at 66.040 152.400 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "da99557e-7599-4bc8-bf71-6d4c00a273b2")
- (property "Reference" "C12" (at 68.834 151.130 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "10u" (at 68.834 153.670 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 66.040 152.400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 66.040 152.400 0) (effects (font (size 1.27 1.27)) (hide yes)))
+ (property "Reference" "C12" (at 68.834 151.130 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Value" "6.1u" (at 68.834 153.670 0) (effects (font (size 1.27 1.27)) (justify left))) (property "Footprint" "" (at 66.040 152.400 0) (effects (font (size 1.27 1.27)) (hide yes))) (property "Datasheet" "" (at 66.040 152.400 0) (effects (font (size 1.27 1.27)) (hide yes)))
  (pin "1" (uuid "ab51047c-6cef-4100-bd4b-291864eb31f8")) (pin "2" (uuid "c9bb7874-69a7-4b18-9491-4edb9ab9b29f"))
  (instances (project "build-schematic" (path "/ac491b11-a591-4c1c-90d2-d413209f31f6" (reference "C12") (unit 1)))))
 (symbol (lib_id "power:GND") (at 66.040 156.210 0) (unit 1) (exclude_from_sim no) (in_bom yes) (on_board yes) (dnp no) (uuid "35fd9f5d-8e09-43f3-b5c5-46fdd3726e9a")

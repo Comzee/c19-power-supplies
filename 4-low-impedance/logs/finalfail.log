@@ -1,21 +1,26 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 13:29:51 2026
+Start Time: Wed Dec 23 19:27:38 2026
+Options:threads=1
 solver = Normal
-Maximum thread count: 24
+Maximum thread count: 1
 tnom = 27
 temp = 27
 method = trap
 Cend: Increased Cpar to 1e-09
-Direct Newton iteration failed to find operating point.
-Starting Gmin stepping
-Gmin stepping succeeded in finding the operating point.
+Direct Newton iteration succeeded in finding operating point.
 
 
+gate_before: MAX(V(g))=4.91630487431e-07 FROM 0 TO 1.99
+v_box_max: MAX(V(fil))=6.67839860916 FROM 2 TO 3
+t_fire: V(g)=0.7 AT 2.00152749191
+t_fuse: V(f2h)=1 AT 2.00186295176
+i_scr_max: MAX(I(Lscr))=192.745178223 FROM 0 TO 3
+v_in_min: MIN(V(in))=-0.847745537758 FROM 2 TO 3
+i2t_scr: INTEG(I(Lscr)*I(Lscr))=8.40182353574 FROM 2 TO 3
+v_c19_max: MAX(V(c19))=6.62535333633 FROM 2 TO 3
+v_c19_min: MIN(V(c19))=-0.00093403988285 FROM 2 TO 3
+v_pre_max: MAX(V(pre))=6.99958324432 FROM 2 TO 3
+v_c19_end: V(c19)=9.12369214348e-05 at 3
+p_final_each: AVG(V(pre)-V(o1))*I(Rb1)=9.99965434339e-12 FROM 2.8 TO 3
 
-v_c19_max: MAX(V(c19))=6.92212057114 FROM 2 TO 3
-v_c19_min: MIN(V(c19))=6.12918281555 FROM 2 TO 3
-v_pre_max: MAX(V(pre))=7.0001168251 FROM 2 TO 3
-v_c19_end: V(c19)=6.9221200943 at 3
-p_final_each: AVG(V(pre)-V(o1))*I(Rb1)=0.0256128898702 FROM 2.8 TO 3
-
-Total elapsed time: 112.841 seconds.
+Total elapsed time: 29.271 seconds.

@@ -70,7 +70,7 @@ Rp4 pg4 0 1Meg
 Co4 o4 0 10u Rser=3m
 Rb4 o4 fil 20m
 Rs2 s2 0 15.4k
-Cs2 s2 0 10u
+Cs2 s2 0 6.1u
 * --- 1 ft of 14 AWG pair (5 mohm, about 0.16 uH) and joints (2 mohm), then a polymer capacitor beside the plug
 Rlead fil ld 7m
 Llead ld tip 0.16u

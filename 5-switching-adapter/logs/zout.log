@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:43:55 2026
+Start Time: Wed Dec 23 19:10:30 2026
 Options:threads=1
 solver = Normal
 Maximum thread count: 1
@@ -17,16 +17,16 @@ Gmin stepping succeeded in finding the operating point.
 
 
 
-z_1: mag(V(c19))=(-27.1317343744dB,0Â°) at 1
-z_10: mag(V(c19))=(-27.1303535148dB,0Â°) at 10
-z_120: mag(V(c19))=(-27.1919303859dB,0Â°) at 120
-z_1k: mag(V(c19))=(-29.4720450137dB,0Â°) at 1000
-z_10k: mag(V(c19))=(-32.5417225818dB,0Â°) at 10000
-z_25k: mag(V(c19))=(-32.7115357764dB,0Â°) at 25000
-z_65k: mag(V(c19))=(-32.6008343169dB,0Â°) at 65000
-z_100k: mag(V(c19))=(-32.346720209dB,0Â°) at 100000
-z_130k: mag(V(c19))=(-32.0660040779dB,0Â°) at 130000
-z_300k: mag(V(c19))=(-30.2047972017dB,0Â°) at 300000
+z_1: mag(V(c19))=(-27.1317133756dB,0Â°) at 1
+z_10: mag(V(c19))=(-27.1302537794dB,0Â°) at 10
+z_120: mag(V(c19))=(-27.1919292402dB,0Â°) at 120
+z_1k: mag(V(c19))=(-29.4720452359dB,0Â°) at 1000
+z_10k: mag(V(c19))=(-32.5417225393dB,0Â°) at 10000
+z_25k: mag(V(c19))=(-32.7115357473dB,0Â°) at 25000
+z_65k: mag(V(c19))=(-32.6008343139dB,0Â°) at 65000
+z_100k: mag(V(c19))=(-32.3467202079dB,0Â°) at 100000
+z_130k: mag(V(c19))=(-32.0660040773dB,0Â°) at 130000
+z_300k: mag(V(c19))=(-30.2047972016dB,0Â°) at 300000
 z_1m: mag(V(c19))=(-26.9508009032dB,0Â°) at 1000000
 
-Total elapsed time: 0.622 seconds.
+Total elapsed time: 0.570 seconds.

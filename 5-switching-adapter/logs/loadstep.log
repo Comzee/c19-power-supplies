@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:44:25 2026
+Start Time: Wed Dec 23 19:08:53 2026
 Options:threads=1
 solver = Normal
 Maximum thread count: 1
@@ -17,11 +17,11 @@ Gmin stepping succeeded in finding the operating point.
 
 
 
-v_before: AVG(V(c19))=6.15111473178 FROM 0.09 TO 0.099
-v_min: MIN(V(c19))=6.1115064621 FROM 0.1 TO 0.2
-v_settled: AVG(V(c19))=6.11152144541 FROM 0.18 TO 0.199
-v_max_back: MAX(V(c19))=6.15115737915 FROM 0.2 TO 0.3
-v_box_min: MIN(V(fil))=6.15440607071 FROM 0.1 TO 0.2
+v_before: AVG(V(c19))=6.15108221424 FROM 0.09 TO 0.099
+v_min: MIN(V(c19))=6.11147689819 FROM 0.1 TO 0.2
+v_settled: AVG(V(c19))=6.11151584811 FROM 0.18 TO 0.199
+v_max_back: MAX(V(c19))=6.15116739273 FROM 0.2 TO 0.3
+v_box_min: MIN(V(fil))=6.15437698364 FROM 0.1 TO 0.2
 v_in_min: MIN(V(in))=7.13469314575 FROM 0.1 TO 0.2
 
-Total elapsed time: 4.982 seconds.
+Total elapsed time: 5.131 seconds.

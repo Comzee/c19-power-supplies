@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:42:53 2026
+Start Time: Wed Dec 23 19:08:17 2026
 Options:threads=1
 
 .step cy=4e-10
@@ -73,12 +73,12 @@ Measurement: i_1m
 
 Measurement: i_10m
   step	mag(I(Lh))	at
-     1	(-78.3252777913dB,0Â°)	9990000
-     2	(-78.3394714236dB,0Â°)	9990000
+     1	(-78.3252777924dB,0Â°)	9990000
+     2	(-78.3394714247dB,0Â°)	9990000
 
 Measurement: i_peak_below_200k
   step	MAX(mag(I(Lh)))	FROM	TO
      1	(-72.0481252622dB,0Â°)	10	200000
      2	(-65.0471601438dB,0Â°)	10	200000
 
-Total elapsed time: 1.255 seconds.
+Total elapsed time: 1.146 seconds.

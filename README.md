@@ -10,12 +10,12 @@ Designs for a quiet supply of about 6.2 V for one load: the Ustars Audio C19, a 
 | **Output impedance, 1 Hz** | 297 mΩ | 159 mΩ | 140 mΩ | **44 mΩ** | **44 mΩ** |
 | **Output impedance, 1 kHz** | 78 mΩ | 159 mΩ | 129 mΩ | **44 mΩ** | **44 mΩ** |
 | **Output impedance, 100 kHz** | 369 mΩ | 392 mΩ | 370 mΩ | **45 mΩ** | **45 mΩ** |
-| **Noise at the C19, 10 Hz-100 kHz** | 0.68 µV | not simulated; no regulator in the path by day | 0.19 µV | **0.17 µV** | **0.17 µV**, plus switching noise on the ground (not known) |
+| **Noise at the C19, 10 Hz-100 kHz** | 0.68 µV | not simulated; no regulator in the path by day | 0.19 µV | **0.25 µV** | **0.25 µV**, plus switching noise on the ground (not known) |
 | **At the C19, 0.7 A** | 6.14 V | 6.50-6.86 V over a week | 6.07 V | 6.13 V | 6.13 V |
-| **Path to the mains** | transformer capacitance | open relay contacts by day; adapter at night | transformer capacitance | transformer capacitance | adapter's internal capacitor; about 19 µA at 60 Hz |
-| **If a regulator fails short** | C19 peaks at 6.89 V, then off | peaks at 6.91 V, dips to 4.4 V until a fuse opens (37 ms or more) | C19 peaks at 6.84 V, then off after about 20 s | stays at 6.13 V, or rises to 6.98 V | C19 peaks at 6.7-7.2 V, then off |
-| **Ready after switch-on** | 0.4 s | at once | 7.4 minutes | 0.5 s | 2 s |
-| **Parts, before shipping** | about $216 | about $399 | about $289 | about $306 | about $242 |
+| **Path to the mains** | transformer capacitance | open relay contacts by day; adapter at night | transformer capacitance | screened transformer, 25 µA at most | adapter's internal capacitor; about 19 µA at 60 Hz |
+| **If a regulator fails short** | C19 peaks at 6.89 V, then off | peaks at 6.91 V, dips to 4.4 V until a fuse opens (37 ms or more) | C19 peaks at 6.84 V, then off after about 20 s | C19 stays at 6.13 V or peaks at 6.6-6.9 V, then off; 7.3 V at the very worst if both fail at once | C19 peaks at 6.7-7.2 V, then off |
+| **Ready after switch-on** | 0.4 s | at once | 7.4 minutes | 0.3 s | 2 s |
+| **Parts, before shipping** | about $216 | about $399 | about $289 | about $382 | about $252 |
 | **Verdict** | The simple, cheaper one | Only if mains isolation is the goal | Explored; not worth it | **Build this one** | Easiest to build, no mains wiring; measure its ground noise first |
 
 ![Output impedance of all five](output-impedance.png)
@@ -51,9 +51,9 @@ Designs 1, 3, 4 and 5 give 5.9-6.3 V at the C19 with typical parts and at least 
 | [Rectum Fryer 4.0](https://systemdump.co/#rectifier) | Rectifier only: 4 SiC diodes (STPSC6H065D), 0.1 µF across each, 4.7 Ω 10 W in both output legs |
 | [Associate](https://systemdump.co/#associate) | 24 V DC in; 33 Ω and 100 µF ahead of an LM7818 on the amplifier board |
 
-- **Worth trying in design 4: a resistor between the two reservoir capacitors,** as in the Executive. Calculated, 1 Ω between C5 and C6 would cut the 120 Hz ripple ahead of the LT3081 about 7 times and take 0.5 W at 0.7 A out of it, for 0.7 V of its headroom. Not in the design and not simulated.
+- **A resistor between the two reservoir capacitors,** as in the Executive: considered for design 4 and rejected. It would hold back the energy that has to blow the fuse when the overvoltage cutoff fires, and the ripple is already far below the noise.
 - **Four diodes or two:** the Executive needs a bridge because it makes a positive and a negative rail. Design 4 makes one positive rail, so two diodes and the centre tap already give full-wave rectification.
-- **Shielded toroid:** the static screen of Antek's toroids reduces the mains leakage that the Hammond transformer in designs 1 and 4 lets through. Design 1 lists the AS-0507 as an alternative; its 7 V windings leave design 4 too little headroom at low mains.
+- **Shielded toroid:** adopted. Design 4 now uses a screened medical toroid with a guaranteed leakage limit.
 
 ## Using the files
 
@@ -68,5 +68,5 @@ Designs 1, 3, 4 and 5 give 5.9-6.3 V at the C19 with typical parts and at least 
 - Analog's LT3081 and LT3045 models come with LTspice and are not copied here. In a DC solution (`.op`, `.ac`, `.noise`) the LT3081's holds its SET pin at ground, as if off. The noise and impedance runs therefore use a linear stand-in with the datasheet's typical noise.
 - That model also conducts from OUT to IN when IN is lower: tens of amps into a grounded IN. The datasheet says under 1 mA. Where it matters, both cases are run or the difference is stated.
 - The diode, MOSFET, thyristor, TL431, fuse and battery models are simple ones fitted to datasheet figures.
-- If LTspice crawls when several runs share a few cores, add `.options threads=1`, as design 5 does: one test went from over two minutes to 14 seconds.
+- If LTspice crawls when several runs share a few cores, add `.options threads=1`, as designs 4 and 5 do: one test went from over two minutes to 14 seconds.
 - Sources for the part figures: [PARTS.md](PARTS.md).

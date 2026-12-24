@@ -218,7 +218,7 @@ Source: EVE's own LF22K specification, version A, 2021-05, in Chinese, [hosted b
 | 0.22 ohm 5 W, Yageo PNP5WVJR-73-0R22 | $1.27 | not seen | earlier research [S] |
 | 10 mohm 3 W 1 %, Ohmite 13FR010E | $5.64 | 20, RS US; Newark none | [P, FC] |
 | 1 uF film, WIMA MKS2D041001K00KSSD | $0.90 | not seen | earlier research [S] |
-| 10 nF 100 V film, WIMA FKP2D011001D00HSSD | $1.03 | 21,225, Newark | [P, FC] |
+| 10 nF 100 V film, TDK B32529C1103K000 | $0.31 | 9,672, DigiKey | [P]. The WIMA FKP2D011001D00HSSD listed here before is 1 nF |
 | 680 nF 100 V film, Panasonic ECQ-E1684KF | about EUR 0.59 | 848, DigiKey | [S] |
 | 1 % resistors, Yageo MFR-25FBF52 (18K2, 10K, 5K11, 127K, 46K4) | about $0.10 each | only 10K confirmed (22,280, Newark) | [P, FC]; rest unconfirmed |
 | 1-8S voltage alarm, 2.7-3.8 V per cell in 0.1 V steps | $5-6 | not seen | [S, [GetFPV](https://www.getfpv.com/batteries/battery-accessories/1-8s-lipo-battery-voltage-tester-low-voltage-buzzer-alarm.html)] |
@@ -403,17 +403,61 @@ Source: [3081fc](https://www.analog.com/media/en/technical-documentation/data-sh
 - **Start-up:** with 15.4 k and 22 uF on SET, 1000 uF draws under 20 mA extra [C].
 - **Before connecting the load:** step the output 0.2 to 0.7 A and look for ringing on an oscilloscope, with the polymer and the real lead fitted.
 
-### Not verified (design 4)
+# Design 4, revision C
 
-- LT3045 behaviour with SET open, and any maximum output capacitance: the sheet is silent.
-- LT3045 rejection at 120 Hz with only 0.8 V of headroom.
-- LT3045 or LT3081 output impedance from any first-hand plot; the EngineerZone page refused access.
-- The plug's real contact resistance, and whether 30 mohm covers one contact or two.
-- The Panasonic datasheets themselves (download refused); ESR and ripple come from distributor listings or excerpts.
-- Schematics, ballast values and noise of the LDOVR, eBay and AliExpress boards, and whether their chips are genuine.
-- DigiKey and Mouser stock (bot checks), and the adapter board's current price.
-- Stability with 1000 uF and the real lead: calculated only, not simulated in SPICE or tested.
-- The load's safe maximum input voltage, which decides between 7.0 and 8.0 V for the pre-regulator.
+Checked 23 December 2026. This replaces the figures above where they differ. [D] datasheet or maker's document, [P] shop page, [C] calculated.
+
+### Chips
+
+| Question | Evidence |
+| --- | --- |
+| LT3045: largest output capacitance | None is published [D]. Analog plots its sister, the [LT3041](https://www.analog.com/media/en/technical-documentation/data-sheets/lt3041.pdf), up to 47 µF without added peaking (Fig. 46). From 100 Hz to 1.5 MHz, the ballasts, lead and 1,000 µF give each chip a load with less phase lag than its own ceramic alone [C] |
+| LT3045: SET open | The output rises to IN minus dropout, never above IN. The [LT3045-1 sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/30451fa.pdf), page 24, describes it. A second SET resistor in parallel does not protect: losing one doubles the set voltage |
+| LT3045: 120 Hz rejection at low headroom | Not charted. The LT3041 gives about 93 dB at 0.6 V of headroom and 1 A (Fig. 48) [D] |
+| LT3081: 120 Hz rejection | 75 dB minimum, 90 typical, at 3 V and 100 mA [D, [LT3081 sheet](https://www.analog.com/media/en/technical-documentation/data-sheets/3081fc.pdf), page 4] |
+| Output held above the input | LT3045: 25 µA at most. LT3081: under 1 mA [D]. No diodes needed |
+| LT3045: output impedance | No first-hand plot found. Four with 20 mΩ ballasts: 5.3 mΩ at DC and at most 12 mΩ at 100 kHz, from a measured LT3042 [C] |
+| TL431B | 2.483-2.507 V; 16 mV at most over 0-70 °C; 1.4-2.7 mV lower per volt on the cathode; 2-4 µA into REF [D, [TI](https://www.ti.com/lit/ds/symlink/tl431.pdf)]. Cathodes may be joined. Each may conduct up to 1 mA before it trips, hence 220 Ω across the transistor's base and emitter. No capacitor from cathode to anode. TI's TLV431 stops at 6 V and cannot be used |
+| SCR and a charged reservoir | onsemi tested ten 2N6507 at 800 A for 1.5 ms from 22,000 µF; none failed ([DL137](https://www.rsp-italy.it/Electronics/Databooks/ON/_contents/ON%20Thyristor%20device%20data%20TRIACs%20SCRs%20Surge%20Suppressors%20-%20dl137d%20Rev7%202000.pdf), pages 80-83). [SV6025L2Q](https://www.farnell.com/datasheets/3154026.pdf): about 880 A at 0.5 ms, 125 A/µs. No coil needed; keep 6 in of wire in the loop |
+| Fuse, 3 A ATOF | 31.1 mΩ cold, 7.4 A²s, 1,000 A at 32 V DC [D] |
+
+### Build details
+
+- **Inlet, Qualtek 764-00/002:** fuses first, then the switch, joined inside ([drawing](https://www.qualtekusa.com/images/AC_Receptacles/pdfs/76400002.pdf)) [D].
+- **Cutoff's TL431, onsemi TL431BILPRAG:** 2.475-2.515 V over -40 to 85 °C, 2.7 mV per cathode volt and 4 µA at most ([sheet](https://www.onsemi.com/pdf/datasheet/tl431-d.pdf)) [D]. The trip ranges in the design hold with it.
+- **Boyd 4880G kit:** has the insulating shoulder washer, flat and lock washers, 4-40 nut and 1/2 in screw ([catalogue](https://info.boydcorp.com/hubfs/Thermal/Air-Cooling/Boyd-Board-Level-Heatsinks-Catalog.pdf), PDF page 97) [D]. Whether the screw is long enough for the 421K was not found.
+
+### DC2637A board
+
+From its [manual](https://www.analog.com/media/en/technical-documentation/user-guides/DC2637A_UG-1359.pdf) [D]:
+
+- **Change R7 only,** 8.25 kΩ to 15.4 kΩ. It sits just right of C5, beside U2. The parts list says 0805 but gives an 0603 part number, so order both.
+- Fitted: 6.1 µF on SET, 10 µF per output, 20 mΩ ballast resistors, 249 Ω current-limit resistors (0.6 A per chip). Highest input 20 V.
+- 81.3 x 81.3 mm, holes on 71.1 mm centres (scaled from the drawing).
+
+### Transformer
+
+| | Hammond 186E16 | **Triad VPM18-1390** | Antek AS-0509 |
+| --- | --- | --- | --- |
+| Type | split bobbin, 56 VA | toroid, screen, medical, 25 VA | toroid, screen, 50 VA |
+| Leakage | not published | **25 µA at most in operation, 264 V, 60 Hz;** 10 µA with the primary tied together | 172 µA to secondary at 3,500 V |
+| No load, each half, 120 V | 9.5 V | 9.9 V | 9.4 V |
+| Listing | UL, CSA | UL 60601-1, 2 MOPP; thermal switch in each primary | none seen |
+| Price, stock [P] | $23.99, 3 | $42.46, 19 | $20.00, 24 |
+
+Sheets: [186E16](https://www.hammfg.com/files/parts/pdf/186E16.pdf), [VPM18-1390](https://www.triadmagnetics.com/Asset/VPM18-1390.pdf), [AS-0509](https://www.antekinc.com/content/AS-0509.pdf). The 186E16 may leak just as little; the Triad's limit is guaranteed. Its windings carry about 0.96 A RMS at 0.7 A of load and 1.40 A at 1.1 A, against 1.39 A rated [C].
+
+### Heatsink, box and mains side
+
+- **Wakefield 421K with a Sil-Pad K-10:** LT3081 junction to case 3 °C/W, pad 2.35 °C/W at most, sink about 2 °C/W [D]. At 6 W the junction is at 96 °C with the box closed in a 40 °C room. Into a short, about 157 °C in a 25 °C room: over its 125 °C rating, under its 165 °C shutdown [C].
+- **Mains fuse:** the VPM18-1390 draws at most 7 A and 0.21 A²s at switch-on [C], against 0.635 A²s for the ceramic 0215.630. **With the 186E16 use the glass 0218.630:** up to 1.17 A²s could blow the ceramic one.
+- **Mains to low voltage at 126 V:** 3.2 mm along a surface, 4.0 mm through air at most ([ECMA-287](https://ecma-international.org/wp-content/uploads/ECMA-287_2nd_edition_december_2002.pdf)). The design keeps 8 mm. Earth: 0.1 Ω or less to every panel.
+
+### Plug
+
+- **Same Sky [PP3-002A](https://www.sameskydevices.com/product/resource/pp3-002a.pdf):** 2.1 mm hole, 6 A, 30 mΩ at most. $2.05, 15,852 at DigiKey [P].
+- The Switchcraft S760's hole is 2.0 mm, too tight for a true 2.1 mm pin, and its sheet gives no contact resistance.
+- No sheet says whether 30 mΩ covers one contact or both, so a new pair is 30-60 mΩ at most. Bench test 10 measures it.
 
 # Switching-adapter design (5)
 

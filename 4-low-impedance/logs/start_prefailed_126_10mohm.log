@@ -1,0 +1,20 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 19:31:25 2026
+Options:threads=1
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+Cend: Increased Cpar to 1e-09
+Direct Newton iteration succeeded in finding operating point.
+
+
+v_c19_max: MAX(V(c19))=0.727408230305 FROM 0 TO 3
+v_pre_max: MAX(V(pre))=7.5429058075 FROM 0 TO 3
+i_scr_max: MAX(I(Lscr))=138.117248535 FROM 0 TO 3
+t_fire: V(g)=0.7 AT 0.0139201437673
+t_fuse: V(f2h)=1 AT 0.0151721145141
+v_c19_end: V(c19)=4.12776637957e-13 at 3
+
+Total elapsed time: 32.100 seconds.

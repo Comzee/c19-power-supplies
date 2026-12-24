@@ -1,0 +1,65 @@
+LTspice 26.2.1 for Windows
+Start Time: Wed Dec 23 19:24:38 2026
+Options:threads=1
+
+.step ce=0.00022
+solver = Normal
+Maximum thread count: 1
+tnom = 27
+temp = 27
+method = trap
+Cend: Increased Cpar to 2.2e-10
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step ce=0.00047
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step ce=0.001
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+.step ce=0.0022
+Direct Newton iteration failed to find operating point.
+Starting Gmin stepping
+Gmin stepping succeeded in finding the operating point.
+
+
+
+
+Measurement: z_max_to_100k
+  step	MAX(mag(V(c19)))	FROM	TO
+     1	(-23.6659410279dB,0Â°)	10	100000
+     2	(-25.8682884839dB,0Â°)	10	100000
+     3	(-26.9176691dB,0Â°)	10	100000
+     4	(-26.8945372404dB,0Â°)	10	100000
+
+Measurement: z_box_max
+  step	MAX(mag(V(fil)))	FROM	TO
+     1	(-42.9378381497dB,0Â°)	10	3000000
+     2	(-45.2491377592dB,0Â°)	10	3000000
+     3	(-46.0133604761dB,0Â°)	10	3000000
+     4	(-46.013416852dB,0Â°)	10	3000000
+
+Measurement: z_1k
+  step	mag(V(c19))	at
+     1	(-27.1216670992dB,0Â°)	1000
+     2	(-27.119778859dB,0Â°)	1000
+     3	(-27.1283556161dB,0Â°)	1000
+     4	(-27.2049106201dB,0Â°)	1000
+
+Measurement: z_100k
+  step	mag(V(c19))	at
+     1	(-26.9890498481dB,0Â°)	100000
+     2	(-26.9561512715dB,0Â°)	100000
+     3	(-26.9176691dB,0Â°)	100000
+     4	(-26.8945372404dB,0Â°)	100000
+
+Total elapsed time: 2.113 seconds.

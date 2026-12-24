@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:44:20 2026
+Start Time: Wed Dec 23 19:10:38 2026
 Options:threads=1
 solver = Normal
 Maximum thread count: 1
@@ -17,17 +17,17 @@ Gmin stepping succeeded in finding the operating point.
 
 
 
-v_gate_before: MAX(V(g))=9.97307392225e-09 FROM 0.05 TO 0.099
-v_c19_before: AVG(V(c19))=6.15112569778 FROM 0.05 TO 0.099
-v_c19_max: MAX(V(c19))=7.1725859642 FROM 0.1 TO 1.5
-v_box_max: MAX(V(fil))=7.20139074326 FROM 0.1 TO 1.5
-t_over_7=4.75692918024e-05 FROM 0.100115109714 TO 0.100162679006
-t_fire: V(g)=0.7 AT 0.100157509632
-i_scr_max: MAX(I(Vscr))=248.930175781 FROM 0 TO 1.5
-i2t_scr: INTEG(I(Vscr)*I(Vscr))=2.50269051693 FROM 0.1 TO 1.5
-t_fuse: V(f1h)=1 AT 0.100435720121
-v_c19_end: V(c19)=1.32195691549e-05 at 1.5
-v_in_max: MAX(V(in))=7.82154321671 FROM 0 TO 1.5
-p_each_end: AVG(V(in)-V(o1))*I(Rb1)=1.40059093485e-14 FROM 1.4 TO 1.5
+v_gate_before: MAX(V(g))=9.7294314827e-09 FROM 0.05 TO 0.099
+v_c19_before: AVG(V(c19))=6.15109353204 FROM 0.05 TO 0.099
+v_c19_max: MAX(V(c19))=7.1725692749 FROM 0.1 TO 1.5
+v_box_max: MAX(V(fil))=7.2013964653 FROM 0.1 TO 1.5
+t_over_7=4.75623805573e-05 FROM 0.100115113535 TO 0.100162675916
+t_fire: V(g)=0.7 AT 0.100157513366
+i_scr_max: MAX(I(Vscr))=248.920013428 FROM 0 TO 1.5
+i2t_scr: INTEG(I(Vscr)*I(Vscr))=2.50264476838 FROM 0.1 TO 1.5
+t_fuse: V(f1h)=1 AT 0.100435663573
+v_c19_end: V(c19)=1.3219554603e-05 at 1.5
+v_in_max: MAX(V(in))=7.80516862869 FROM 0 TO 1.5
+p_each_end: AVG(V(in)-V(o1))*I(Rb1)=1.4005886693e-14 FROM 1.4 TO 1.5
 
-Total elapsed time: 6.091 seconds.
+Total elapsed time: 5.856 seconds.

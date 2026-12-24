@@ -1,5 +1,5 @@
 LTspice 26.2.1 for Windows
-Start Time: Wed Dec 23 17:42:56 2026
+Start Time: Wed Dec 23 19:08:20 2026
 Options:threads=1
 solver = Normal
 Maximum thread count: 1
@@ -26,7 +26,7 @@ i_100k: mag(I(Lh))=(-74.2141034535dB,0Â°) at 100000
 i_130k: mag(I(Lh))=(-81.0584832951dB,0Â°) at 130000
 i_300k: mag(I(Lh))=(-83.9071010016dB,0Â°) at 300000
 i_1m: mag(I(Lh))=(-68.9110133049dB,0Â°) at 1000000
-i_10m: mag(I(Lh))=(-78.3171833779dB,0Â°) at 9990000
+i_10m: mag(I(Lh))=(-78.317183379dB,0Â°) at 9990000
 i_peak_below_200k: MAX(mag(I(Lh)))=(-51.934414658dB,0Â°) FROM 10 TO 200000
 
-Total elapsed time: 0.983 seconds.
+Total elapsed time: 0.886 seconds.
